@@ -1,39 +1,57 @@
 import { StyleSheet } from 'react-native';
 
-import { colors, radius, spacing, typography } from '@/core/constants/theme';
+import { colors, radius, sizes, spacing, typography } from '@/core/constants/theme';
 
 export const styles = StyleSheet.create({
   base: {
-    minHeight: 48,
-    paddingHorizontal: spacing.lg,
+    minHeight: sizes.control,
+    paddingHorizontal: spacing[5],
     borderRadius: radius.md,
     alignItems: 'center',
     justifyContent: 'center',
     flexDirection: 'row',
+    gap: spacing[2],
   },
   primary: {
     backgroundColor: colors.primary,
   },
-  secondary: {
-    backgroundColor: colors.secondary,
+  primaryPressed: {
+    backgroundColor: colors.primaryPressed,
   },
-  outline: {
+  primaryDisabled: {
+    backgroundColor: colors.disabledBackground,
+  },
+  secondary: {
     backgroundColor: colors.surface,
-    borderWidth: 1,
+    borderWidth: 1.5,
+    borderColor: colors.borderStrong,
+  },
+  secondaryPressed: {
+    backgroundColor: colors.primarySubtle,
     borderColor: colors.primary,
   },
-  disabled: {
-    backgroundColor: colors.disabled,
-    borderColor: colors.disabled,
-  },
-  pressed: {
-    opacity: 0.85,
+  secondaryDisabled: {
+    borderColor: colors.border,
   },
   text: {
+    minHeight: sizes.touchTarget,
+    backgroundColor: 'transparent',
+  },
+  textPressed: {
+    backgroundColor: colors.primarySubtle,
+  },
+  textDisabled: {},
+  pressedScale: {
+    transform: [{ scale: 0.98 }],
+  },
+  label: {
     ...typography.button,
+    color: colors.primary,
+  },
+  labelPrimary: {
     color: colors.textInverse,
   },
-  outlineText: {
-    color: colors.primary,
+  labelDisabled: {
+    color: colors.textDisabled,
   },
 });

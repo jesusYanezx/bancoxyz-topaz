@@ -1,20 +1,19 @@
 import { StyleSheet } from 'react-native';
 
-import { colors, radius, spacing, typography } from '@/core/constants/theme';
+import { colors, layout, radius, sizes, spacing, typography } from '@/core/constants/theme';
 
 export const styles = StyleSheet.create({
   container: {
-    gap: spacing.xs,
+    gap: layout.labelGap,
   },
   label: {
-    ...typography.caption,
-    color: colors.textSecondary,
-    fontWeight: '600',
+    ...typography.label,
+    color: colors.text,
   },
   input: {
-    ...typography.body,
-    minHeight: 48,
-    paddingHorizontal: spacing.md,
+    ...typography.bodyLg,
+    minHeight: sizes.control,
+    paddingHorizontal: spacing[4],
     borderWidth: 1,
     borderColor: colors.border,
     borderRadius: radius.md,
@@ -22,10 +21,11 @@ export const styles = StyleSheet.create({
     color: colors.text,
   },
   inputError: {
+    borderWidth: 1.5,
     borderColor: colors.error,
   },
   error: {
-    ...typography.caption,
+    ...typography.bodySm,
     color: colors.error,
   },
 });

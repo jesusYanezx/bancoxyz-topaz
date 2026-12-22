@@ -1,6 +1,6 @@
 import { Stack } from 'expo-router';
 
-import { colors } from '@/core/constants/theme';
+import { colors, fontFamily } from '@/core/constants/theme';
 
 export default function AuthenticatedLayout() {
   return (
@@ -8,6 +8,7 @@ export default function AuthenticatedLayout() {
       screenOptions={{
         headerStyle: { backgroundColor: colors.primary },
         headerTintColor: colors.textInverse,
+        headerTitleStyle: { fontFamily: fontFamily.semibold },
         headerBackButtonDisplayMode: 'minimal',
       }}>
       <Stack.Screen name="home" options={{ title: 'Inicio' }} />

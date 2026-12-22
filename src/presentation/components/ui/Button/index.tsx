@@ -13,8 +13,9 @@ export function Button({
   style,
   ...rest
 }: ButtonProps) {
-  const isDisabled = disabled || loading;
-  const isOutline = variant === 'outline';
+  const isDisabled = Boolean(disabled) || loading;
+  const isPrimary = variant === 'primary';
+  const showDisabled = Boolean(disabled) && !loading;
 
   return (
     <Pressable
@@ -24,16 +25,22 @@ export function Button({
       style={({ pressed }) => [
         styles.base,
         styles[variant],
-        isDisabled && styles.disabled,
-        pressed && !isDisabled && styles.pressed,
+        pressed && !isDisabled && [styles[`${variant}Pressed`], styles.pressedScale],
+        showDisabled && styles[`${variant}Disabled`],
         style,
       ]}
       {...rest}>
       {loading ? (
-        <ActivityIndicator color={isOutline ? colors.primary : colors.textInverse} />
-      ) : (
-        <Text style={[styles.text, isOutline && !isDisabled && styles.outlineText]}>{title}</Text>
-      )}
+        <ActivityIndicator color={isPrimary ? colors.textInverse : colors.primary} />
+      ) : null}
+      <Text
+        style={[
+          styles.label,
+          isPrimary && styles.labelPrimary,
+          showDisabled && styles.labelDisabled,
+        ]}>
+        {title}
+      </Text>
     </Pressable>
   );
 }

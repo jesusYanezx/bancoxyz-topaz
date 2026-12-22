@@ -10,7 +10,7 @@ export function Input({ label, error, containerStyle, style, ...rest }: InputPro
     <View style={[styles.container, containerStyle]}>
       {label ? <Text style={styles.label}>{label}</Text> : null}
       <TextInput
-        placeholderTextColor={colors.disabled}
+        placeholderTextColor={colors.textTertiary}
         accessibilityLabel={label}
         style={[styles.input, error ? styles.inputError : null, style]}
         {...rest}

@@ -23,10 +23,10 @@ export default function HomeScreen() {
           <Button title="Nueva transferencia" onPress={() => router.push('/transfer')} />
           <Button
             title="Historial de transferencias"
-            variant="outline"
+            variant="secondary"
             onPress={() => router.push('/transfer-history')}
           />
-          <Button title="Cerrar sesión" variant="outline" onPress={logout} />
+          <Button title="Cerrar sesión" variant="secondary" onPress={logout} />
         </View>
       </View>
     </SafeAreaView>

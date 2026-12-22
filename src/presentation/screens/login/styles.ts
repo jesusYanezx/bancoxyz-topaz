@@ -1,6 +1,6 @@
 import { StyleSheet } from 'react-native';
 
-import { colors, spacing, typography } from '@/core/constants/theme';
+import { colors, layout, spacing, typography } from '@/core/constants/theme';
 
 export const styles = StyleSheet.create({
   container: {
@@ -10,12 +10,12 @@ export const styles = StyleSheet.create({
   content: {
     flex: 1,
     justifyContent: 'center',
-    padding: spacing.lg,
-    gap: spacing.sm,
+    padding: layout.screenPadding,
+    gap: spacing[2],
   },
   title: {
-    ...typography.title,
-    color: colors.primary,
+    ...typography.titleLg,
+    color: colors.text,
     textAlign: 'center',
   },
   subtitle: {

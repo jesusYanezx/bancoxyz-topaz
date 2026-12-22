@@ -1,6 +1,6 @@
 import { StyleSheet } from 'react-native';
 
-import { colors, spacing, typography } from '@/core/constants/theme';
+import { colors, layout, spacing, typography } from '@/core/constants/theme';
 
 export const styles = StyleSheet.create({
   container: {
@@ -8,11 +8,11 @@ export const styles = StyleSheet.create({
     backgroundColor: colors.background,
   },
   content: {
-    padding: spacing.lg,
-    gap: spacing.md,
+    padding: layout.screenPadding,
+    gap: layout.fieldGap,
   },
   cardTitle: {
-    ...typography.subtitle,
+    ...typography.titleSm,
     color: colors.text,
   },
   cardText: {
@@ -20,6 +20,6 @@ export const styles = StyleSheet.create({
     color: colors.textSecondary,
   },
   actions: {
-    gap: spacing.sm,
+    gap: spacing[3],
   },
 });

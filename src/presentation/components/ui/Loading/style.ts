@@ -6,8 +6,8 @@ export const styles = StyleSheet.create({
   container: {
     alignItems: 'center',
     justifyContent: 'center',
-    gap: spacing.sm,
-    padding: spacing.md,
+    gap: spacing[2],
+    padding: spacing[4],
   },
   fullScreen: {
     flex: 1,

@@ -4,13 +4,17 @@ import { StatusBar } from 'expo-status-bar';
 import { useEffect } from 'react';
 
 import { Loading } from '@/presentation/components/ui/Loading';
+import { useAppFonts } from '@/presentation/hooks/useAppFonts';
 import { useSessionBootstrap } from '@/presentation/hooks/useSession';
 import { QueryProvider } from '@/presentation/providers/query-provider';
 
 void SplashScreen.preventAutoHideAsync();
 
 function RootNavigator() {
-  const { isReady, isAuthenticated } = useSessionBootstrap();
+  const session = useSessionBootstrap();
+  const fontsReady = useAppFonts();
+  const isReady = session.isReady && fontsReady;
+  const { isAuthenticated } = session;
 
   useEffect(() => {
     if (isReady) {
