@@ -8,6 +8,7 @@ export function useSessionBootstrap() {
   const status = useAuthStore((state) => state.status);
   const setSession = useAuthStore((state) => state.setSession);
   const clearSession = useAuthStore((state) => state.clearSession);
+  const expireSession = useAuthStore((state) => state.expireSession);
   const queryClient = useQueryClient();
 
   useEffect(() => {
@@ -15,10 +16,10 @@ export function useSessionBootstrap() {
 
     container.restoreSession
       .execute()
-      .then((token) => {
+      .then((session) => {
         if (!active) return;
-        if (token) {
-          setSession(token);
+        if (session) {
+          setSession(session);
         } else {
           clearSession();
         }
@@ -29,14 +30,14 @@ export function useSessionBootstrap() {
 
     const unsubscribe = container.sessionRepository.onSessionExpired(() => {
       queryClient.clear();
-      clearSession();
+      expireSession();
     });
 
     return () => {
       active = false;
       unsubscribe();
     };
-  }, [setSession, clearSession, queryClient]);
+  }, [setSession, clearSession, expireSession, queryClient]);
 
   return { isReady: status !== 'loading', isAuthenticated: status === 'authenticated' };
 }

@@ -1,21 +1,84 @@
-import { Text, TextInput, View } from 'react-native';
+import { Ionicons } from '@expo/vector-icons';
+import { useState } from 'react';
+import { Pressable, Text, TextInput, View } from 'react-native';
 
-import { colors } from '@/core/constants/theme';
+import { colors, sizes } from '@/core/constants/theme';
 
 import type { InputProps } from './props';
 import { styles } from './style';
 
-export function Input({ label, error, containerStyle, style, ...rest }: InputProps) {
+export function Input({
+  label,
+  error,
+  invalid = false,
+  secureToggle = false,
+  secureTextEntry,
+  editable = true,
+  containerStyle,
+  style,
+  onFocus,
+  onBlur,
+  ref,
+  ...rest
+}: InputProps) {
+  const [focused, setFocused] = useState(false);
+  const [visible, setVisible] = useState(false);
+  const hasError = Boolean(error) || invalid;
+  const isSecure = secureToggle ? !visible : secureTextEntry;
+
   return (
     <View style={[styles.container, containerStyle]}>
       {label ? <Text style={styles.label}>{label}</Text> : null}
-      <TextInput
-        placeholderTextColor={colors.textTertiary}
-        accessibilityLabel={label}
-        style={[styles.input, error ? styles.inputError : null, style]}
-        {...rest}
-      />
-      {error ? <Text style={styles.error}>{error}</Text> : null}
+      <View
+        style={[
+          styles.field,
+          focused && styles.fieldFocused,
+          hasError && styles.fieldError,
+          !editable && styles.fieldDisabled,
+        ]}>
+        <TextInput
+          ref={ref}
+          accessibilityLabel={label}
+          accessibilityHint={error}
+          placeholderTextColor={colors.textTertiary}
+          editable={editable}
+          secureTextEntry={isSecure}
+          style={[
+            styles.input,
+            secureToggle && styles.inputWithAccessory,
+            !editable && styles.inputDisabled,
+            style,
+          ]}
+          onFocus={(event) => {
+            setFocused(true);
+            onFocus?.(event);
+          }}
+          onBlur={(event) => {
+            setFocused(false);
+            onBlur?.(event);
+          }}
+          {...rest}
+        />
+        {secureToggle ? (
+          <Pressable
+            accessibilityRole="button"
+            accessibilityLabel={visible ? 'Ocultar contraseña' : 'Mostrar contraseña'}
+            onPress={() => setVisible((current) => !current)}
+            style={({ pressed }) => [styles.accessory, pressed && styles.accessoryPressed]}>
+            <Ionicons
+              name={visible ? 'eye-off-outline' : 'eye-outline'}
+              size={sizes.iconMd + 2}
+              color={colors.icon}
+            />
+          </Pressable>
+        ) : null}
+      </View>
+      {error ? (
+        <View style={styles.errorRow}>
+          <Ionicons name="alert-circle-outline" size={sizes.iconSm - 2} color={colors.error} />
+          <Text style={styles.error}>{error}</Text>
+        </View>
+      ) : null}
     </View>
   );
 }

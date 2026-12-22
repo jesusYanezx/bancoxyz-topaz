@@ -7,20 +7,51 @@ export const styles = StyleSheet.create({
     flex: 1,
     backgroundColor: colors.background,
   },
-  content: {
+  flex: {
     flex: 1,
-    justifyContent: 'center',
-    padding: layout.screenPadding,
+  },
+  content: {
+    flexGrow: 1,
+    paddingHorizontal: spacing[6],
+    paddingTop: spacing[10],
+    paddingBottom: spacing[4],
+  },
+  intro: {
+    marginTop: spacing[10],
     gap: spacing[2],
   },
   title: {
     ...typography.titleLg,
     color: colors.text,
-    textAlign: 'center',
   },
   subtitle: {
     ...typography.body,
     color: colors.textSecondary,
-    textAlign: 'center',
+  },
+  banner: {
+    marginTop: spacing[6],
+  },
+  form: {
+    marginTop: spacing[6],
+    gap: layout.fieldGap,
+  },
+  spacer: {
+    flex: 1,
+    minHeight: spacing[8],
+  },
+  footer: {
+    gap: spacing[4],
+  },
+  security: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    justifyContent: 'center',
+    gap: spacing[2],
+  },
+  securityText: {
+    ...typography.bodySm,
+    fontSize: 12,
+    lineHeight: 16,
+    color: colors.textSecondary,
   },
 });

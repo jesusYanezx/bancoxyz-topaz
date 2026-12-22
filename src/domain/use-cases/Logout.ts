@@ -4,6 +4,6 @@ export class Logout {
   constructor(private readonly sessionRepository: ISessionRepository) {}
 
   execute(): Promise<void> {
-    return this.sessionRepository.clearToken();
+    return this.sessionRepository.clearSession();
   }
 }

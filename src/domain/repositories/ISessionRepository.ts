@@ -1,6 +1,8 @@
+import type { AuthSession } from '@/domain/entities/AuthSession';
+
 export interface ISessionRepository {
-  getToken(): Promise<string | null>;
-  saveToken(token: string): Promise<void>;
-  clearToken(): Promise<void>;
+  getSession(): Promise<AuthSession | null>;
+  saveSession(session: AuthSession): Promise<void>;
+  clearSession(): Promise<void>;
   onSessionExpired(listener: () => void): () => void;
 }

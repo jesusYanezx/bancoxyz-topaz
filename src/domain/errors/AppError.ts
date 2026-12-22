@@ -1,5 +1,6 @@
 export type AppErrorCode =
   | 'UNAUTHORIZED'
+  | 'INVALID_CREDENTIALS'
   | 'VALIDATION'
   | 'NETWORK'
   | 'SERVER'

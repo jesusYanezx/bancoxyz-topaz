@@ -4,6 +4,7 @@ export const LOCALE = 'es-CO';
 
 export const STORAGE_KEYS = {
   authToken: 'bancoxyz.auth.token',
+  authUser: 'bancoxyz.auth.user',
 } as const;
 
 export const QUERY_KEYS = {

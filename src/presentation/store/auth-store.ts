@@ -1,17 +1,25 @@
 import { create } from 'zustand';
 
+import type { AuthSession } from '@/domain/entities/AuthSession';
+import type { User } from '@/domain/entities/User';
+
 export type AuthStatus = 'loading' | 'authenticated' | 'unauthenticated';
 
 interface AuthState {
-  token: string | null;
+  user: User | null;
   status: AuthStatus;
-  setSession: (token: string) => void;
+  sessionExpired: boolean;
+  setSession: (session: AuthSession) => void;
   clearSession: () => void;
+  expireSession: () => void;
 }
 
 export const useAuthStore = create<AuthState>()((set) => ({
-  token: null,
+  user: null,
   status: 'loading',
-  setSession: (token) => set({ token, status: 'authenticated' }),
-  clearSession: () => set({ token: null, status: 'unauthenticated' }),
+  sessionExpired: false,
+  setSession: (session) =>
+    set({ user: session.user, status: 'authenticated', sessionExpired: false }),
+  clearSession: () => set({ user: null, status: 'unauthenticated', sessionExpired: false }),
+  expireSession: () => set({ user: null, status: 'unauthenticated', sessionExpired: true }),
 }));
