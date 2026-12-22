@@ -47,7 +47,7 @@ export function useLogout() {
   const queryClient = useQueryClient();
 
   return useCallback(async () => {
-    await container.logout.execute();
+    await container.logout.execute().catch(() => undefined);
     queryClient.clear();
     clearSession();
   }, [clearSession, queryClient]);

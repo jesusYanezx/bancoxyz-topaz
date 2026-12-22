@@ -4,7 +4,7 @@ import { colors, typography } from '@/core/constants/theme';
 import { TabBarIcon } from '@/presentation/components/navigation/TabBarIcon';
 import type { TabBarIconName } from '@/presentation/components/navigation/TabBarIcon/props';
 
-export type TabRouteName = 'home' | 'transfer' | 'transfer-history';
+export type TabRouteName = 'index' | 'transfer' | 'transfer-history';
 
 interface TabDefinition {
   name: TabRouteName;
@@ -13,7 +13,7 @@ interface TabDefinition {
 }
 
 export const TABS: readonly TabDefinition[] = [
-  { name: 'home', title: 'Inicio', icon: 'home-outline' },
+  { name: 'index', title: 'Inicio', icon: 'home-outline' },
   { name: 'transfer', title: 'Transferir', icon: 'swap-horizontal' },
   { name: 'transfer-history', title: 'Historial', icon: 'menu-outline' },
 ];

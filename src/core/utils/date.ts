@@ -1,13 +1,37 @@
 import { LOCALE } from '@/core/constants/app';
 
-export const formatDate = (value: Date | string): string => {
-  const date = typeof value === 'string' ? new Date(value) : value;
-  return new Intl.DateTimeFormat(LOCALE, {
-    year: 'numeric',
-    month: 'short',
-    day: '2-digit',
-  }).format(date);
+const ISO_DATE_PATTERN = /^(\d{4})-(\d{2})-(\d{2})$/;
+
+export const parseIsoDate = (value: string): Date => {
+  const match = ISO_DATE_PATTERN.exec(value);
+  if (!match) return new Date(value);
+  const [, year, month, day] = match;
+  return new Date(Number(year), Number(month) - 1, Number(day));
 };
+
+export const toIsoDate = (date: Date): string => {
+  const month = String(date.getMonth() + 1).padStart(2, '0');
+  const day = String(date.getDate()).padStart(2, '0');
+  return `${date.getFullYear()}-${month}-${day}`;
+};
+
+const toDate = (value: Date | string): Date =>
+  typeof value === 'string' ? parseIsoDate(value) : value;
+
+const capitalize = (value: string): string => value.charAt(0).toUpperCase() + value.slice(1);
+
+export const formatDate = (value: Date | string): string =>
+  new Intl.DateTimeFormat(LOCALE, { year: 'numeric', month: 'short', day: 'numeric' })
+    .format(toDate(value))
+    .replace(/\./g, '')
+    .replace(/ de /g, ' ');
+
+export const formatLongDate = (value: Date | string): string =>
+  capitalize(
+    new Intl.DateTimeFormat(LOCALE, { weekday: 'long', day: 'numeric', month: 'long' }).format(
+      toDate(value),
+    ),
+  );
 
 export const isSameDay = (a: Date, b: Date): boolean =>
   a.getFullYear() === b.getFullYear() &&

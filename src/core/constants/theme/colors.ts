@@ -51,6 +51,7 @@ export const colors = {
   textTertiary: palette.ink3,
   textInverse: palette.white,
   textOnPrimaryMuted: palette.onPrimaryMuted,
+  onPrimaryOverlay: 'rgba(255, 255, 255, 0.16)',
   textDisabled: palette.neutral500,
 
   border: palette.border,
