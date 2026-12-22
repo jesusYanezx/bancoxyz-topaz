@@ -149,7 +149,8 @@ describe("mock API", () => {
       ["a past date", { transferDate: addDays(-1) }],
       ["an invalid date format", { transferDate: "22/12/2026" }],
       ["an invalid document", { payeerDocument: "abc" }],
-      ["a different currency", { currency: "USD" }],
+      ["a currency other than COP", { currency: "USD" }],
+      ["a short document", { payeerDocument: "12345" }],
       ["insufficient funds", { value: 99999999 }],
     ])("returns 400 for %s", async (_, overrides) => {
       const config = await login();

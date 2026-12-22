@@ -38,6 +38,12 @@ export const styles = StyleSheet.create({
   warningText: {
     color: colors.scheduledText,
   },
+  scheduled: {
+    backgroundColor: colors.scheduledBackground,
+  },
+  scheduledText: {
+    color: colors.scheduledText,
+  },
   info: {
     backgroundColor: colors.primarySubtle,
   },

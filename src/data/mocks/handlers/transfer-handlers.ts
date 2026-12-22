@@ -14,7 +14,7 @@ import {
   type MockReply,
 } from '@/data/mocks/mock-utils';
 
-const DOCUMENT_PATTERN = /^\d{5,15}$/;
+const DOCUMENT_PATTERN = /^\d{6,10}$/;
 
 const ERROR_RESPONSE: TransferResponseDto = { status: 'error' };
 

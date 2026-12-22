@@ -82,7 +82,7 @@ Reglas de la simulación:
 
 - `POST /login` responde 401 ante credenciales inválidas.
 - `GET /balance`, `POST /transfer` y `GET /transferlist` responden 401 sin un Bearer token válido.
-- `POST /transfer` responde 400 con `{ "status": "error" }` si el valor no es positivo, la moneda no coincide con la de la cuenta, el documento no tiene entre 5 y 15 dígitos, la fecha no tiene formato `YYYY-MM-DD` o es anterior a hoy, o el saldo es insuficiente.
+- `POST /transfer` responde 400 con `{ "status": "error" }` si el valor no es positivo, la moneda no es COP, el documento no tiene entre 6 y 10 dígitos, la fecha no tiene formato `YYYY-MM-DD` o es anterior a hoy, o el saldo es insuficiente.
 - Las transferencias con fecha de hoy descuentan el saldo; las de fecha futura quedan programadas y aparecen en el historial.
 - Los datos viven en memoria y se reinician al recargar la aplicación.
 

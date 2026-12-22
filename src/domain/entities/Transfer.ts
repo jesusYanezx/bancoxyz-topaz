@@ -10,10 +10,24 @@ export interface Transfer {
   payee: Payee;
 }
 
+export interface TransferRequest {
+  value: number;
+  currency: string;
+  payeeDocument: string;
+  date: string;
+}
+
 export type TransferStatus = 'completed' | 'scheduled';
 
+export interface TransferReceipt extends TransferRequest {
+  status: TransferStatus;
+}
+
+export const getStatusForDate = (date: string, today: string): TransferStatus =>
+  date > today ? 'scheduled' : 'completed';
+
 export const getTransferStatus = (transfer: Transfer, today: string): TransferStatus =>
-  transfer.date > today ? 'scheduled' : 'completed';
+  getStatusForDate(transfer.date, today);
 
 export const sortTransfersByDateDesc = (transfers: readonly Transfer[]): Transfer[] =>
   [...transfers].sort((a, b) => b.date.localeCompare(a.date));

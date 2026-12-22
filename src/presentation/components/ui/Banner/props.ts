@@ -1,4 +1,4 @@
-export type BannerVariant = 'error' | 'warning' | 'info';
+export type BannerVariant = 'error' | 'warning' | 'info' | 'scheduled';
 
 export interface BannerProps {
   variant: BannerVariant;

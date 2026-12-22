@@ -10,6 +10,7 @@ import { GetAccountBalance } from '@/domain/use-cases/GetAccountBalance';
 import { GetTransferHistory } from '@/domain/use-cases/GetTransferHistory';
 import { Login } from '@/domain/use-cases/Login';
 import { Logout } from '@/domain/use-cases/Logout';
+import { MakeTransfer } from '@/domain/use-cases/MakeTransfer';
 import { RestoreSession } from '@/domain/use-cases/RestoreSession';
 
 if (env.useMockApi) {
@@ -30,4 +31,5 @@ export const container = {
   logout: new Logout(sessionRepository),
   getAccountBalance: new GetAccountBalance(accountRepository),
   getTransferHistory: new GetTransferHistory(transferRepository),
+  makeTransfer: new MakeTransfer(transferRepository),
 } as const;

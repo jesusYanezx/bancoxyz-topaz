@@ -10,6 +10,7 @@ import { styles } from './style';
 export function Input({
   label,
   error,
+  hint,
   invalid = false,
   secureToggle = false,
   secureTextEntry,
@@ -39,7 +40,7 @@ export function Input({
         <TextInput
           ref={ref}
           accessibilityLabel={label}
-          accessibilityHint={error}
+          accessibilityHint={error ?? hint}
           placeholderTextColor={colors.textTertiary}
           editable={editable}
           secureTextEntry={isSecure}
@@ -78,6 +79,8 @@ export function Input({
           <Ionicons name="alert-circle-outline" size={sizes.iconSm - 2} color={colors.error} />
           <Text style={styles.error}>{error}</Text>
         </View>
+      ) : hint ? (
+        <Text style={styles.hint}>{hint}</Text>
       ) : null}
     </View>
   );

@@ -64,4 +64,8 @@ export const styles = StyleSheet.create({
     flex: 1,
     color: colors.error,
   },
+  hint: {
+    ...typography.bodySm,
+    color: colors.textSecondary,
+  },
 });

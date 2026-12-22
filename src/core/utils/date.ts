@@ -33,6 +33,11 @@ export const formatLongDate = (value: Date | string): string =>
     ),
   );
 
+export const formatWeekdayDate = (value: Date | string): string =>
+  new Intl.DateTimeFormat(LOCALE, { weekday: 'long', day: 'numeric', month: 'long' }).format(
+    toDate(value),
+  );
+
 export const isSameDay = (a: Date, b: Date): boolean =>
   a.getFullYear() === b.getFullYear() &&
   a.getMonth() === b.getMonth() &&

@@ -43,6 +43,7 @@ describe('GetTransferHistory', () => {
           transfer('2026-12-20'),
           transfer('2026-12-01'),
         ]),
+      makeTransfer: jest.fn(),
     };
     const result = await new GetTransferHistory(repository).execute();
     expect(result.map((t) => t.date)).toEqual(['2026-12-20', '2026-12-01', '2026-11-01']);

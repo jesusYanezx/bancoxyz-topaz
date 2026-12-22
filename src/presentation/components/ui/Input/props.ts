@@ -4,6 +4,7 @@ import type { StyleProp, TextInputInstance, TextInputProps, ViewStyle } from 're
 export interface InputProps extends TextInputProps {
   label?: string;
   error?: string;
+  hint?: string;
   invalid?: boolean;
   secureToggle?: boolean;
   containerStyle?: StyleProp<ViewStyle>;

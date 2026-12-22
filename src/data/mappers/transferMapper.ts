@@ -1,5 +1,7 @@
 import type { TransferItemDto } from '@/data/dto/TransferListResponseDto';
-import type { Transfer } from '@/domain/entities/Transfer';
+import type { TransferRequestDto } from '@/data/dto/TransferRequestDto';
+import type { TransferResponseDto } from '@/data/dto/TransferResponseDto';
+import type { Transfer, TransferRequest } from '@/domain/entities/Transfer';
 import { AppError } from '@/domain/errors/AppError';
 
 const isPayeerDto = (value: unknown): boolean => {
@@ -32,4 +34,28 @@ export const toTransfers = (data: unknown): Transfer[] => {
     throw new AppError('SERVER', 'La respuesta del servidor no es válida.');
   }
   return data.map(toTransfer);
+};
+
+export const TRANSFER_REJECTED_MESSAGE = 'La transferencia no pudo ser procesada.';
+
+const isTransferResponseDto = (value: unknown): value is TransferResponseDto => {
+  if (!value || typeof value !== 'object') return false;
+  const { status } = value as Record<string, unknown>;
+  return status === 'success' || status === 'error';
+};
+
+export const toTransferRequestDto = (request: TransferRequest): TransferRequestDto => ({
+  value: request.value,
+  currency: request.currency,
+  payeerDocument: request.payeeDocument,
+  transferDate: request.date,
+});
+
+export const assertTransferSucceeded = (data: unknown): void => {
+  if (!isTransferResponseDto(data)) {
+    throw new AppError('SERVER', 'La respuesta del servidor no es válida.');
+  }
+  if (data.status === 'error') {
+    throw new AppError('VALIDATION', TRANSFER_REJECTED_MESSAGE);
+  }
 };

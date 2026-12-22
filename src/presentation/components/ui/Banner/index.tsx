@@ -13,6 +13,7 @@ const VARIANTS: Record<BannerVariant, { icon: IconName; iconColor: string }> = {
   error: { icon: 'alert-circle-outline', iconColor: colors.error },
   warning: { icon: 'lock-closed-outline', iconColor: colors.scheduled },
   info: { icon: 'information-circle-outline', iconColor: colors.primary },
+  scheduled: { icon: 'time-outline', iconColor: colors.scheduledIcon },
 };
 
 export function Banner({ variant, title, message }: BannerProps) {
