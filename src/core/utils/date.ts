@@ -45,3 +45,29 @@ export const isSameDay = (a: Date, b: Date): boolean =>
 
 export const startOfDay = (value: Date): Date =>
   new Date(value.getFullYear(), value.getMonth(), value.getDate());
+
+export const addDays = (value: Date, days: number): Date =>
+  new Date(value.getFullYear(), value.getMonth(), value.getDate() + days);
+
+export const startOfMonth = (value: Date): Date => new Date(value.getFullYear(), value.getMonth(), 1);
+
+export const endOfMonth = (value: Date): Date =>
+  new Date(value.getFullYear(), value.getMonth() + 1, 0);
+
+const formatDayMonth = (value: Date): string =>
+  new Intl.DateTimeFormat(LOCALE, { day: 'numeric', month: 'short' })
+    .format(value)
+    .replace(/\./g, '')
+    .replace(/ de /g, ' ');
+
+export const formatDateRange = (from: string, to: string): string => {
+  const start = parseIsoDate(from);
+  const end = parseIsoDate(to);
+  if (start.getFullYear() !== end.getFullYear()) {
+    return `${formatDate(start)} – ${formatDate(end)}`;
+  }
+  if (start.getMonth() === end.getMonth()) {
+    return `${start.getDate()} – ${formatDayMonth(end)}`;
+  }
+  return `${formatDayMonth(start)} – ${formatDayMonth(end)}`;
+};

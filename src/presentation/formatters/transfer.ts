@@ -14,18 +14,23 @@ export interface TransferRowModel {
 
 const NEGATIVE_SIGN = '\u2212';
 
+export type TransferRowVariant = 'recent' | 'history';
+
 export const toTransferRowModel = (
   transfer: Transfer,
   today: string,
   index: number,
+  variant: TransferRowVariant = 'recent',
 ): TransferRowModel => {
   const status = getTransferStatus(transfer, today);
   const date = transfer.date === today ? 'Hoy' : formatDate(transfer.date);
+  const scheduledMeta =
+    variant === 'history' ? `Se ejecuta el ${formatDate(transfer.date)}` : `Programada · ${date}`;
 
   return {
     key: `${transfer.date}-${transfer.payee.document}-${transfer.value}-${index}`,
     name: transfer.payee.name,
-    meta: status === 'scheduled' ? `Programada · ${date}` : date,
+    meta: status === 'scheduled' ? scheduledMeta : date,
     amount: `${NEGATIVE_SIGN} ${formatCurrency(transfer.value, transfer.currency, { hideDecimals: true })}`,
     currency: transfer.currency,
     status,

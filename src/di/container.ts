@@ -6,6 +6,7 @@ import { PreferencesRepository } from '@/data/repositories/PreferencesRepository
 import { SessionRepository } from '@/data/repositories/SessionRepository';
 import { TransferRepository } from '@/data/repositories/TransferRepository';
 import { apiClient } from '@/data/sources/api-client';
+import { FilterTransfers } from '@/domain/use-cases/FilterTransfers';
 import { GetAccountBalance } from '@/domain/use-cases/GetAccountBalance';
 import { GetTransferHistory } from '@/domain/use-cases/GetTransferHistory';
 import { Login } from '@/domain/use-cases/Login';
@@ -32,4 +33,5 @@ export const container = {
   getAccountBalance: new GetAccountBalance(accountRepository),
   getTransferHistory: new GetTransferHistory(transferRepository),
   makeTransfer: new MakeTransfer(transferRepository),
+  filterTransfers: new FilterTransfers(),
 } as const;
