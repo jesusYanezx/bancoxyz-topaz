@@ -13,7 +13,7 @@ export default function HomeScreen() {
   const logout = useLogout();
 
   return (
-    <SafeAreaView style={styles.container} edges={['bottom']}>
+    <SafeAreaView style={styles.container} edges={['top']}>
       <View style={styles.content}>
         <Card>
           <Text style={styles.cardTitle}>Saldo disponible</Text>

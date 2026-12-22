@@ -11,6 +11,10 @@ export const styles = StyleSheet.create({
     padding: layout.screenPadding,
     gap: layout.fieldGap,
   },
+  title: {
+    ...typography.titleLg,
+    color: colors.text,
+  },
   text: {
     ...typography.body,
     color: colors.textSecondary,

@@ -72,6 +72,11 @@ export const typography = {
     fontSize: 16,
     lineHeight: 20,
   },
+  tabLabel: {
+    fontFamily: fontFamily.semibold,
+    fontSize: 12,
+    lineHeight: 16,
+  },
   amount: {
     fontFamily: fontFamily.displaySemibold,
     fontSize: 22,
