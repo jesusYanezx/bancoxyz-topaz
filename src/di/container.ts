@@ -1,5 +1,4 @@
 import { env } from '@/core/config/env';
-import { setupMockApi } from '@/data/mocks';
 import { AccountRepository } from '@/data/repositories/AccountRepository';
 import { AuthRepository } from '@/data/repositories/AuthRepository';
 import { PreferencesRepository } from '@/data/repositories/PreferencesRepository';
@@ -14,7 +13,8 @@ import { Logout } from '@/domain/use-cases/Logout';
 import { MakeTransfer } from '@/domain/use-cases/MakeTransfer';
 import { RestoreSession } from '@/domain/use-cases/RestoreSession';
 
-if (env.useMockApi) {
+if (__DEV__ && env.useMockApi) {
+  const { setupMockApi } = require('@/data/mocks') as typeof import('@/data/mocks');
   setupMockApi(apiClient);
 }
 
