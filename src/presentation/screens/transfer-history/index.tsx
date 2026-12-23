@@ -22,6 +22,7 @@ import { useHistoryFilters } from '@/presentation/hooks/useHistoryFilters';
 import { useFilteredTransferHistory } from '@/presentation/hooks/useTransferHistory';
 
 import { styles } from './styles';
+import { t } from '@/core/i18n';
 
 const SKELETON_ROWS = [0, 1, 2, 3, 4];
 
@@ -46,9 +47,9 @@ export default function TransferHistoryScreen() {
   const isNetworkError = history.error?.code === 'NETWORK';
 
   const subtitle = (() => {
-    if (history.isPending) return 'Consultando tus movimientos…';
-    if (history.isError) return isNetworkError ? 'Sin conexión' : 'No disponible';
-    if (transfers.length === 0 && activeFilters === 0) return 'Sin movimientos';
+    if (history.isPending) return t('history.loading');
+    if (history.isError) return t(isNetworkError ? 'history.offline' : 'history.unavailable');
+    if (transfers.length === 0 && activeFilters === 0) return t('history.noMovements');
     return getHistorySubtitle(transfers.length, activeFilters > 0);
   })();
 
@@ -68,7 +69,7 @@ export default function TransferHistoryScreen() {
   const renderEmpty = () => {
     if (history.isPending) {
       return (
-        <View style={styles.skeletonCard} accessibilityLabel="Cargando transferencias">
+        <View style={styles.skeletonCard} accessibilityLabel={t('history.loadingLabel')}>
           {SKELETON_ROWS.map((index) => (
             <TransferRowSkeleton key={index} showDivider={index > 0} />
           ))}
@@ -82,13 +83,9 @@ export default function TransferHistoryScreen() {
           <EmptyState
             tone="error"
             icon="cloud-offline-outline"
-            title="No pudimos cargar tu historial"
-            message={
-              isNetworkError
-                ? 'Hubo un error de conexión con el servidor. Revisa tu internet e intenta de nuevo.'
-                : 'Ocurrió un problema al consultar tus transferencias. Intenta de nuevo.'
-            }
-            actionLabel="Reintentar"
+            title={t('history.error.title')}
+            message={t(isNetworkError ? 'history.error.network' : 'history.error.generic')}
+            actionLabel={t('common.retry')}
             onAction={() => void history.refetch()}
           />
         </View>
@@ -100,9 +97,9 @@ export default function TransferHistoryScreen() {
         <View style={styles.empty}>
           <EmptyState
             icon="search-outline"
-            title="No encontramos transferencias"
-            message="Prueba con otros filtros o límpialos para ver todos tus movimientos."
-            actionLabel="Limpiar filtros"
+            title={t('history.noResults.title')}
+            message={t('history.noResults.message')}
+            actionLabel={t('history.noResults.action')}
             onAction={clear}
           />
         </View>
@@ -113,9 +110,9 @@ export default function TransferHistoryScreen() {
       <View style={styles.empty}>
         <EmptyState
           icon="swap-horizontal-outline"
-          title="Aún no tienes transferencias"
-          message="Cuando envíes dinero, verás aquí cada movimiento con su fecha y valor."
-          actionLabel="Hacer una transferencia"
+          title={t('history.empty.title')}
+          message={t('history.empty.message')}
+          actionLabel={t('history.empty.action')}
           onAction={() => router.navigate('/transfer')}
         />
       </View>
@@ -143,7 +140,7 @@ export default function TransferHistoryScreen() {
           <View style={styles.header}>
             <View style={styles.titles}>
               <Text style={styles.title} accessibilityRole="header">
-                Historial de transferencias
+                {t('history.title')}
               </Text>
               <Text style={styles.subtitle} accessibilityLiveRegion="polite">
                 {subtitle}
@@ -154,8 +151,8 @@ export default function TransferHistoryScreen() {
                 style={styles.search}
                 value={query}
                 onChangeText={onChangeQuery}
-                placeholder="Buscar por destinatario"
-                accessibilityLabel="Buscar por destinatario"
+                placeholder={t('history.searchPlaceholder')}
+                accessibilityLabel={t('history.searchPlaceholder')}
               />
               <FilterButton count={activeFilters} onPress={openFilters} />
             </View>

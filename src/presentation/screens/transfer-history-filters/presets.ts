@@ -7,11 +7,11 @@ export interface DateRange {
   to: string;
 }
 
-export const DATE_PRESET_LABELS: Record<DatePreset, string> = {
-  last7: 'Últimos 7 días',
-  month: 'Este mes',
-  custom: 'Personalizado',
-};
+export const DATE_PRESET_LABEL_KEYS = {
+  last7: 'filters.presets.last7',
+  month: 'filters.presets.month',
+  custom: 'filters.presets.custom',
+} as const satisfies Record<DatePreset, string>;
 
 export const getPresetRange = (preset: Exclude<DatePreset, 'custom'>, now: Date): DateRange => {
   if (preset === 'last7') {

@@ -1,4 +1,4 @@
-import { LOCALE } from '@/core/constants/app';
+import { CURRENCY_LOCALE } from '@/core/constants/app';
 
 interface FormatCurrencyOptions {
   hideDecimals?: boolean;
@@ -9,7 +9,7 @@ export const formatCurrency = (
   currency: string,
   { hideDecimals = false }: FormatCurrencyOptions = {},
 ): string =>
-  new Intl.NumberFormat(LOCALE, {
+  new Intl.NumberFormat(CURRENCY_LOCALE, {
     style: 'currency',
     currency,
     minimumFractionDigits: hideDecimals && Number.isInteger(value) ? 0 : 2,

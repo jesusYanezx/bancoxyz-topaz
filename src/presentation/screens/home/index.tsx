@@ -24,6 +24,7 @@ import {
 import { useAuthStore } from '@/presentation/store/auth-store';
 
 import { styles } from './styles';
+import { t } from '@/core/i18n';
 
 const SKELETON_ROWS = Array.from({ length: RECENT_TRANSFERS_LIMIT }, (_, index) => index);
 
@@ -65,9 +66,9 @@ export default function HomeScreen() {
         <EmptyState
           tone="error"
           icon="cloud-offline-outline"
-          title="No pudimos cargar tus transferencias"
-          message="Revisa tu conexión e inténtalo de nuevo."
-          actionLabel="Reintentar"
+          title={t('home.error.title')}
+          message={t('home.error.message')}
+          actionLabel={t('common.retry')}
           onAction={() => void transfers.refetch()}
         />
       );
@@ -77,9 +78,9 @@ export default function HomeScreen() {
       return (
         <EmptyState
           icon="swap-horizontal-outline"
-          title="Aún no tienes transferencias"
-          message="Cuando envíes dinero, lo verás aquí."
-          actionLabel="Hacer una transferencia"
+          title={t('home.empty.title')}
+          message={t('home.empty.message')}
+          actionLabel={t('home.empty.action')}
           onAction={goToTransfer}
         />
       );
@@ -106,7 +107,7 @@ export default function HomeScreen() {
           <Logo size="sm" />
           <Pressable
             accessibilityRole="button"
-            accessibilityLabel="Cerrar sesión"
+            accessibilityLabel={t('home.logout')}
             onPress={() => void logout()}
             style={({ pressed }) => [styles.logout, pressed && styles.logoutPressed]}>
             <Ionicons name="log-out-outline" size={sizes.iconMd} color={colors.icon} />
@@ -116,7 +117,7 @@ export default function HomeScreen() {
         <View style={styles.greeting}>
           <Text style={styles.date}>{formatLongDate(now)}</Text>
           <Text style={styles.title} accessibilityRole="header" numberOfLines={1}>
-            {firstName ? `Hola, ${firstName}` : 'Hola'}
+            {firstName ? t('home.greeting', { name: firstName }) : t('home.greetingFallback')}
           </Text>
         </View>
 
@@ -131,15 +132,15 @@ export default function HomeScreen() {
 
         <View style={styles.actions}>
           <QuickAction
-            title="Transferir"
-            subtitle="Envía dinero"
+            title={t('home.transferAction.title')}
+            subtitle={t('home.transferAction.subtitle')}
             icon="arrow-up-outline"
             iconRotation={45}
             onPress={goToTransfer}
           />
           <QuickAction
-            title="Historial"
-            subtitle="Tus movimientos"
+            title={t('home.historyAction.title')}
+            subtitle={t('home.historyAction.subtitle')}
             icon="time-outline"
             tone="subtle"
             onPress={goToHistory}
@@ -148,11 +149,11 @@ export default function HomeScreen() {
 
         <View style={styles.sectionHeader}>
           <Text style={styles.sectionTitle} accessibilityRole="header">
-            Últimas transferencias
+            {t('home.recentTitle')}
           </Text>
           {rows.length > 0 ? (
             <Pressable accessibilityRole="link" onPress={goToHistory} hitSlop={8}>
-              <Text style={styles.sectionLink}>Ver todo</Text>
+              <Text style={styles.sectionLink}>{t('home.seeAll')}</Text>
             </Pressable>
           ) : null}
         </View>

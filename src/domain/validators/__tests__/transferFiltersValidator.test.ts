@@ -1,6 +1,5 @@
 import { EMPTY_TRANSFER_FILTERS } from '@/domain/entities/TransferFilters';
 import {
-  TRANSFER_FILTERS_MESSAGES,
   validateTransferFilters,
 } from '@/domain/validators/transferFiltersValidator';
 
@@ -28,8 +27,8 @@ describe('validateTransferFilters', () => {
         toDate: '2026-12-01',
       }),
     ).toEqual({
-      maxValue: TRANSFER_FILTERS_MESSAGES.valueRange,
-      toDate: TRANSFER_FILTERS_MESSAGES.dateRange,
+      maxValue: 'valueRange',
+      toDate: 'dateRange',
     });
   });
 });

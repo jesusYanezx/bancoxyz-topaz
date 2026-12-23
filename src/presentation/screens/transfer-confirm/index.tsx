@@ -15,6 +15,7 @@ import { useMakeTransfer } from '@/presentation/hooks/useTransfer';
 import { toTransferRequest, useTransferStore } from '@/presentation/store/transfer-store';
 
 import { styles } from './styles';
+import { t } from '@/core/i18n';
 
 export default function TransferConfirmScreen() {
   const router = useRouter();
@@ -58,14 +59,14 @@ export default function TransferConfirmScreen() {
       <Stack.Screen options={{ gestureEnabled: !isPending }} />
 
       <Text style={styles.title} accessibilityRole="header">
-        Confirma tu transferencia
+        {t('confirm.title')}
       </Text>
 
       <View
         style={styles.amountBlock}
         accessible
-        accessibilityLabel={`Valor a transferir ${formatCurrency(request.value, request.currency)} ${request.currency}`}>
-        <Text style={styles.overline}>Valor a transferir</Text>
+        accessibilityLabel={`${t('confirm.amountLabel')} ${formatCurrency(request.value, request.currency)} ${request.currency}`}>
+        <Text style={styles.overline}>{t('confirm.amountLabel')}</Text>
         <Text style={styles.amount} adjustsFontSizeToFit numberOfLines={1}>
           {formatCurrency(request.value, request.currency)}
         </Text>
@@ -78,33 +79,31 @@ export default function TransferConfirmScreen() {
         variant="muted"
         dividers
         rows={[
-          { label: 'Destinatario', value: formatDocument(request.payeeDocument) },
-          { label: 'Moneda', value: request.currency },
+          { label: t('confirm.recipient'), value: formatDocument(request.payeeDocument) },
+          { label: t('confirm.currency'), value: request.currency },
           {
-            label: isScheduled ? 'Fecha programada' : 'Fecha',
+            label: t(isScheduled ? 'confirm.scheduledDate' : 'confirm.date'),
             value: formatDate(request.date),
             badge: isScheduled
-              ? { label: 'Futura', tone: 'scheduled', withIcon: true }
-              : { label: 'Hoy', tone: 'neutral' },
+              ? { label: t('confirm.future'), tone: 'scheduled', withIcon: true }
+              : { label: t('common.today'), tone: 'neutral' },
           },
         ]}
       />
 
       <View style={styles.note}>
         <Ionicons name="information-circle-outline" size={sizes.iconSm + 2} color={colors.icon} />
-        <Text style={styles.noteText}>
-          Revisa los datos. Al confirmar, la transferencia quedará registrada.
-        </Text>
+        <Text style={styles.noteText}>{t('confirm.note')}</Text>
       </View>
 
       <View style={styles.actions}>
         <Button
-          title={isPending ? 'Procesando transferencia…' : 'Confirmar transferencia'}
+          title={t(isPending ? 'confirm.submitting' : 'confirm.submit')}
           loading={isPending}
           onPress={confirm}
         />
         <Button
-          title="Editar datos"
+          title={t('confirm.edit')}
           variant="secondary"
           disabled={isPending}
           onPress={() => router.back()}

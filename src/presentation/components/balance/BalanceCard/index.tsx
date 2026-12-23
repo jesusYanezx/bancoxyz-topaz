@@ -7,6 +7,7 @@ import { Skeleton } from '@/presentation/components/ui/Skeleton';
 
 import type { BalanceCardProps } from './props';
 import { styles } from './style';
+import { t } from '@/core/i18n';
 
 const HIDDEN_AMOUNT = '$ ••••••••';
 const AMOUNT_SKELETON_HEIGHT = 40;
@@ -29,7 +30,7 @@ export function BalanceCard({
         <View
           style={styles.amountRow}
           accessible
-          accessibilityLabel={hidden ? 'Saldo oculto' : `${formatted} ${balance.currency}`}>
+          accessibilityLabel={hidden ? t('balance.hiddenLabel') : `${formatted} ${balance.currency}`}>
           <Text style={styles.amount} adjustsFontSizeToFit numberOfLines={1}>
             {hidden ? HIDDEN_AMOUNT : formatted}
           </Text>
@@ -41,13 +42,13 @@ export function BalanceCard({
     if (showError) {
       return (
         <View style={styles.errorRow}>
-          <Text style={styles.errorText}>No pudimos cargar tu saldo.</Text>
+          <Text style={styles.errorText}>{t('balance.error')}</Text>
           <Pressable
             accessibilityRole="button"
             onPress={onRetry}
             style={({ pressed }) => [styles.retry, pressed && styles.retryPressed]}>
             <Ionicons name="refresh-outline" size={sizes.iconSm} color={colors.textInverse} />
-            <Text style={styles.retryLabel}>Reintentar</Text>
+            <Text style={styles.retryLabel}>{t('common.retry')}</Text>
           </Pressable>
         </View>
       );
@@ -66,14 +67,14 @@ export function BalanceCard({
   return (
     <View
       style={styles.card}
-      accessibilityLabel="Saldo de la cuenta"
+      accessibilityLabel={t('balance.accessibilityLabel')}
       accessibilityState={{ busy: isLoading }}>
       <View style={styles.header}>
-        <Text style={styles.overline}>Saldo disponible</Text>
+        <Text style={styles.overline}>{t('balance.title')}</Text>
         {showAmount ? (
           <Pressable
             accessibilityRole="button"
-            accessibilityLabel={hidden ? 'Mostrar saldo' : 'Ocultar saldo'}
+            accessibilityLabel={t(hidden ? 'balance.show' : 'balance.hide')}
             onPress={onToggleHidden}
             hitSlop={4}
             style={({ pressed }) => [styles.toggle, pressed && styles.togglePressed]}>

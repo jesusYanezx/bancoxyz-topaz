@@ -31,12 +31,12 @@ export const toTransfer = (dto: TransferItemDto): Transfer => ({
 
 export const toTransfers = (data: unknown): Transfer[] => {
   if (!Array.isArray(data) || !data.every(isTransferItemDto)) {
-    throw new AppError('SERVER', 'La respuesta del servidor no es válida.');
+    throw new AppError('SERVER', 'Invalid server response.');
   }
   return data.map(toTransfer);
 };
 
-export const TRANSFER_REJECTED_MESSAGE = 'La transferencia no pudo ser procesada.';
+export const TRANSFER_REJECTED_MESSAGE = 'Transfer rejected by the server.';
 
 const isTransferResponseDto = (value: unknown): value is TransferResponseDto => {
   if (!value || typeof value !== 'object') return false;
@@ -53,7 +53,7 @@ export const toTransferRequestDto = (request: TransferRequest): TransferRequestD
 
 export const assertTransferSucceeded = (data: unknown): void => {
   if (!isTransferResponseDto(data)) {
-    throw new AppError('SERVER', 'La respuesta del servidor no es válida.');
+    throw new AppError('SERVER', 'Invalid server response.');
   }
   if (data.status === 'error') {
     throw new AppError('VALIDATION', TRANSFER_REJECTED_MESSAGE);

@@ -3,7 +3,7 @@ import { act, fireEvent, render, screen, waitFor } from '@testing-library/react-
 import type { ReactElement } from 'react';
 
 import { toIsoDate } from '@/core/utils/date';
-import { TRANSFER_MESSAGES } from '@/domain/validators/transferValidator';
+import { getTransferErrorMessage } from '@/presentation/formatters/validation';
 import TransferScreen from '@/presentation/screens/transfer';
 import { EMPTY_TRANSFER_DRAFT, useTransferStore } from '@/presentation/store/transfer-store';
 
@@ -46,9 +46,9 @@ describe('TransferScreen', () => {
 
     await fireEvent.press(screen.getByText('Continuar'));
 
-    expect(await screen.findByText(TRANSFER_MESSAGES.documentRequired)).toBeTruthy();
-    expect(screen.getByText(TRANSFER_MESSAGES.valueRequired)).toBeTruthy();
-    expect(screen.getByText(TRANSFER_MESSAGES.dateRequired)).toBeTruthy();
+    expect(await screen.findByText(getTransferErrorMessage('documentRequired')!)).toBeTruthy();
+    expect(screen.getByText(getTransferErrorMessage('valueRequired')!)).toBeTruthy();
+    expect(screen.getByText(getTransferErrorMessage('dateRequired')!)).toBeTruthy();
     expect(mockPush).not.toHaveBeenCalled();
   });
 
@@ -71,7 +71,7 @@ describe('TransferScreen', () => {
 
     await fireEvent.press(screen.getByText('Continuar'));
 
-    expect(await screen.findByText(TRANSFER_MESSAGES.valueExceedsBalance)).toBeTruthy();
+    expect(await screen.findByText(getTransferErrorMessage('valueExceedsBalance')!)).toBeTruthy();
     expect(mockPush).not.toHaveBeenCalled();
   });
 
@@ -101,9 +101,9 @@ describe('TransferScreen', () => {
 
     await act(async () => useTransferStore.getState().resetDraft());
 
-    expect(screen.queryByText(TRANSFER_MESSAGES.documentRequired)).toBeNull();
-    expect(screen.queryByText(TRANSFER_MESSAGES.valueRequired)).toBeNull();
-    expect(screen.queryByText(TRANSFER_MESSAGES.dateRequired)).toBeNull();
+    expect(screen.queryByText(getTransferErrorMessage('documentRequired')!)).toBeNull();
+    expect(screen.queryByText(getTransferErrorMessage('valueRequired')!)).toBeNull();
+    expect(screen.queryByText(getTransferErrorMessage('dateRequired')!)).toBeNull();
   });
 
   it('only offers Colombian pesos', async () => {

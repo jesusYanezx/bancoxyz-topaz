@@ -1,3 +1,4 @@
+import { t } from '@/core/i18n';
 import { formatCurrency } from '@/core/utils/currency';
 import { formatDate, formatDateRange } from '@/core/utils/date';
 import { getTransferStatus, type Transfer, type TransferStatus } from '@/domain/entities/Transfer';
@@ -38,14 +39,14 @@ export const toHistorySections = (
   const sections: HistorySection[] = [
     {
       key: 'scheduled',
-      title: 'Programadas',
+      title: t('history.sections.scheduled'),
       data: scheduled.map((transfer, index) =>
         toTransferRowModel(transfer, today, index, 'history'),
       ),
     },
     {
       key: 'completed',
-      title: 'Realizadas',
+      title: t('history.sections.completed'),
       data: completed.map((transfer, index) =>
         toTransferRowModel(transfer, today, index, 'history'),
       ),
@@ -56,15 +57,17 @@ export const toHistorySections = (
 };
 
 export const formatValueRange = (min: number | null, max: number | null): string => {
-  if (min !== null && max !== null) return `${formatPeso(min)} – ${formatPeso(max)}`;
-  if (min !== null) return `Desde ${formatPeso(min)}`;
-  return `Hasta ${formatPeso(max ?? 0)}`;
+  if (min !== null && max !== null) {
+    return t('history.chips.valueRange', { min: formatPeso(min), max: formatPeso(max) });
+  }
+  if (min !== null) return t('history.chips.valueFrom', { value: formatPeso(min) });
+  return t('history.chips.valueTo', { value: formatPeso(max ?? 0) });
 };
 
 export const formatDateFilter = (from: string | null, to: string | null): string => {
   if (from && to) return formatDateRange(from, to);
-  if (from) return `Desde ${formatDate(from)}`;
-  return `Hasta ${formatDate(to ?? '')}`;
+  if (from) return t('history.chips.dateFrom', { date: formatDate(from) });
+  return t('history.chips.dateTo', { date: formatDate(to ?? '') });
 };
 
 export const getFilterChips = (filters: TransferFilters): FilterChipModel[] => {
@@ -79,10 +82,5 @@ export const getFilterChips = (filters: TransferFilters): FilterChipModel[] => {
   return chips;
 };
 
-const pluralize = (count: number, singular: string, plural: string): string =>
-  `${count} ${count === 1 ? singular : plural}`;
-
 export const getHistorySubtitle = (count: number, filtered: boolean): string =>
-  filtered
-    ? `${pluralize(count, 'resultado', 'resultados')} con los filtros aplicados`
-    : pluralize(count, 'movimiento', 'movimientos');
+  filtered ? t('history.results', { count }) : t('history.movements', { count });

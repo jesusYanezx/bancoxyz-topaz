@@ -15,7 +15,7 @@ const isBalanceResponseDto = (value: unknown): value is BalanceResponseDto => {
 
 export const toAccountBalance = (data: unknown): AccountBalance => {
   if (!isBalanceResponseDto(data)) {
-    throw new AppError('SERVER', 'La respuesta del servidor no es válida.');
+    throw new AppError('SERVER', 'Invalid server response.');
   }
   return { amount: data.accountBalance, currency: data.currency };
 };

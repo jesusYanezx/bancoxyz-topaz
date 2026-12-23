@@ -2,6 +2,7 @@ import Ionicons from '@expo/vector-icons/Ionicons';
 import { Pressable, Text, View } from 'react-native';
 
 import { colors, sizes } from '@/core/constants/theme';
+import { t } from '@/core/i18n';
 
 import type { FilterButtonProps } from './props';
 import { styles } from './style';
@@ -12,7 +13,7 @@ export function FilterButton({ count, onPress }: FilterButtonProps) {
   return (
     <Pressable
       accessibilityRole="button"
-      accessibilityLabel={active ? `Filtros, ${count} activos` : 'Filtros'}
+      accessibilityLabel={active ? t('history.filtersActive', { count }) : t('history.filters')}
       onPress={onPress}
       style={({ pressed }) => [styles.button, active && styles.active, pressed && styles.pressed]}>
       <Ionicons

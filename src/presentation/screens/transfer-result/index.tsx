@@ -16,6 +16,7 @@ import { useTransferStore } from '@/presentation/store/transfer-store';
 
 import { getResultContent, type ResultVariant } from './content';
 import { styles } from './styles';
+import { t } from '@/core/i18n';
 
 type IconName = keyof typeof Ionicons.glyphMap;
 
@@ -26,18 +27,18 @@ const ICONS: Record<ResultVariant, { name: IconName; color: string }> = {
 };
 
 const getReceiptRows = (request: TransferRequest, variant: ResultVariant): TransferDetailRow[] => {
-  const payee = { label: 'Destinatario', value: formatDocument(request.payeeDocument) };
+  const payee = { label: t('result.recipient'), value: formatDocument(request.payeeDocument) };
   if (variant === 'scheduled') {
     return [
       payee,
-      { label: 'Se ejecutará el', value: formatDate(request.date) },
-      { label: 'Estado', badge: { label: 'Programada', tone: 'scheduled' } },
+      { label: t('result.executesOn'), value: formatDate(request.date) },
+      { label: t('result.status'), badge: { label: t('result.statusScheduled'), tone: 'scheduled' } },
     ];
   }
   return [
     payee,
-    { label: 'Fecha', value: formatDate(request.date) },
-    { label: 'Estado', badge: { label: 'Exitosa', tone: 'success' } },
+    { label: t('result.date'), value: formatDate(request.date) },
+    { label: t('result.status'), badge: { label: t('result.statusSuccess'), tone: 'success' } },
   ];
 };
 
@@ -65,13 +66,16 @@ export default function TransferResultScreen() {
   const icon = ICONS[content.variant];
   const request = outcome.kind === 'success' ? outcome.receipt : outcome.request;
   const isFailure = content.variant === 'failure';
+  const amountLabel = t(
+    content.variant === 'scheduled' ? 'result.valueToTransfer' : 'result.transferredValue',
+  );
 
   return (
     <SafeAreaView style={styles.container} edges={['top', 'bottom']}>
       <View style={styles.header}>
         <Pressable
           accessibilityRole="button"
-          accessibilityLabel="Cerrar y volver al inicio"
+          accessibilityLabel={t('result.close')}
           onPress={goHome}
           hitSlop={8}
           style={({ pressed }) => [styles.close, pressed && styles.closePressed]}>
@@ -93,20 +97,15 @@ export default function TransferResultScreen() {
         {isFailure ? (
           <View style={styles.note}>
             <Ionicons name="information-circle-outline" size={sizes.iconSm + 2} color={colors.icon} />
-            <Text style={styles.noteText}>
-              Tus datos se conservan: al reintentar volverás al resumen sin tener que escribirlos de
-              nuevo.
-            </Text>
+            <Text style={styles.noteText}>{t('result.failure.note')}</Text>
           </View>
         ) : (
           <View style={styles.receipt}>
             <View
               style={styles.amountBlock}
               accessible
-              accessibilityLabel={`${content.variant === 'scheduled' ? 'Valor a transferir' : 'Valor transferido'} ${formatCurrency(request.value, request.currency)} ${request.currency}`}>
-              <Text style={styles.overline}>
-                {content.variant === 'scheduled' ? 'Valor a transferir' : 'Valor transferido'}
-              </Text>
+              accessibilityLabel={`${amountLabel} ${formatCurrency(request.value, request.currency)} ${request.currency}`}>
+              <Text style={styles.overline}>{amountLabel}</Text>
               <View style={styles.amountRow}>
                 <Text style={styles.amount} adjustsFontSizeToFit numberOfLines={1}>
                   {formatCurrency(request.value, request.currency)}
@@ -122,13 +121,13 @@ export default function TransferResultScreen() {
       <View style={styles.footer}>
         {isFailure ? (
           <>
-            <Button title="Intentar de nuevo" onPress={retry} />
-            <Button title="Volver al inicio" variant="text" onPress={goHome} />
+            <Button title={t('result.retry')} onPress={retry} />
+            <Button title={t('common.backHome')} variant="text" onPress={goHome} />
           </>
         ) : (
           <>
-            <Button title="Volver al inicio" onPress={goHome} />
-            <Button title="Ver historial" variant="text" onPress={goToHistory} />
+            <Button title={t('common.backHome')} onPress={goHome} />
+            <Button title={t('result.viewHistory')} variant="text" onPress={goToHistory} />
           </>
         )}
       </View>

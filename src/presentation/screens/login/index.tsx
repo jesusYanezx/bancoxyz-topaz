@@ -27,6 +27,8 @@ import { useAuthStore } from '@/presentation/store/auth-store';
 
 import { getLoginFeedback } from './feedback';
 import { styles } from './styles';
+import { t } from '@/core/i18n';
+import { getCredentialsErrorMessage } from '@/presentation/formatters/validation';
 
 export default function LoginScreen() {
   const sessionExpired = useAuthStore((state) => state.sessionExpired);
@@ -83,11 +85,9 @@ export default function LoginScreen() {
 
           <View style={styles.intro}>
             <Text accessibilityRole="header" style={styles.title}>
-              Bienvenido de nuevo
+              {t('login.title')}
             </Text>
-            <Text style={styles.subtitle}>
-              Ingresa con tu correo y contraseña para acceder a tu cuenta.
-            </Text>
+            <Text style={styles.subtitle}>{t('login.subtitle')}</Text>
           </View>
 
           {feedback ? (
@@ -98,12 +98,12 @@ export default function LoginScreen() {
 
           <View style={styles.form}>
             <Input
-              label="Correo electrónico"
-              placeholder="nombre@correo.com"
+              label={t('login.emailLabel')}
+              placeholder={t('login.emailPlaceholder')}
               value={email}
               onChangeText={handleEmailChange}
               onBlur={handleEmailBlur}
-              error={errors.email}
+              error={getCredentialsErrorMessage(errors.email)}
               invalid={invalidCredentials}
               editable={!isPending}
               keyboardType="email-address"
@@ -117,11 +117,11 @@ export default function LoginScreen() {
             />
             <Input
               ref={passwordRef}
-              label="Contraseña"
-              placeholder="Tu contraseña"
+              label={t('login.passwordLabel')}
+              placeholder={t('login.passwordPlaceholder')}
               value={password}
               onChangeText={handlePasswordChange}
-              error={errors.password}
+              error={getCredentialsErrorMessage(errors.password)}
               invalid={invalidCredentials}
               editable={!isPending}
               secureToggle
@@ -138,13 +138,13 @@ export default function LoginScreen() {
 
           <View style={styles.footer}>
             <Button
-              title={isPending ? 'Ingresando…' : 'Iniciar sesión'}
+              title={t(isPending ? 'login.submitting' : 'login.submit')}
               loading={isPending}
               onPress={handleSubmit}
             />
             <View style={styles.security}>
               <Ionicons name="shield-checkmark-outline" size={14} color={colors.textSecondary} />
-              <Text style={styles.securityText}>Tus datos viajan cifrados</Text>
+              <Text style={styles.securityText}>{t('login.security')}</Text>
             </View>
           </View>
         </ScrollView>

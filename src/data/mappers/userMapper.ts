@@ -27,7 +27,7 @@ export const toUser = (dto: UserDto): User => ({
 
 export const toAuthSession = (data: unknown): AuthSession => {
   if (!isLoginResponseDto(data)) {
-    throw new AppError('SERVER', 'La respuesta del servidor no es válida.');
+    throw new AppError('SERVER', 'Invalid server response.');
   }
   return { token: data.token, user: toUser(data.user) };
 };

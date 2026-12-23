@@ -1,4 +1,4 @@
-import { LOCALE } from '@/core/constants/app';
+import { getDateLocale } from '@/core/i18n';
 
 const ISO_DATE_PATTERN = /^(\d{4})-(\d{2})-(\d{2})$/;
 
@@ -21,20 +21,20 @@ const toDate = (value: Date | string): Date =>
 const capitalize = (value: string): string => value.charAt(0).toUpperCase() + value.slice(1);
 
 export const formatDate = (value: Date | string): string =>
-  new Intl.DateTimeFormat(LOCALE, { year: 'numeric', month: 'short', day: 'numeric' })
+  new Intl.DateTimeFormat(getDateLocale(), { year: 'numeric', month: 'short', day: 'numeric' })
     .format(toDate(value))
     .replace(/\./g, '')
     .replace(/ de /g, ' ');
 
 export const formatLongDate = (value: Date | string): string =>
   capitalize(
-    new Intl.DateTimeFormat(LOCALE, { weekday: 'long', day: 'numeric', month: 'long' }).format(
+    new Intl.DateTimeFormat(getDateLocale(), { weekday: 'long', day: 'numeric', month: 'long' }).format(
       toDate(value),
     ),
   );
 
 export const formatWeekdayDate = (value: Date | string): string =>
-  new Intl.DateTimeFormat(LOCALE, { weekday: 'long', day: 'numeric', month: 'long' }).format(
+  new Intl.DateTimeFormat(getDateLocale(), { weekday: 'long', day: 'numeric', month: 'long' }).format(
     toDate(value),
   );
 
@@ -55,7 +55,7 @@ export const endOfMonth = (value: Date): Date =>
   new Date(value.getFullYear(), value.getMonth() + 1, 0);
 
 const formatDayMonth = (value: Date): string =>
-  new Intl.DateTimeFormat(LOCALE, { day: 'numeric', month: 'short' })
+  new Intl.DateTimeFormat(getDateLocale(), { day: 'numeric', month: 'short' })
     .format(value)
     .replace(/\./g, '')
     .replace(/ de /g, ' ');
@@ -80,12 +80,10 @@ export const isSameMonth = (a: Date, b: Date): boolean =>
 
 export const formatMonthYear = (value: Date): string =>
   capitalize(
-    new Intl.DateTimeFormat(LOCALE, { month: 'long', year: 'numeric' })
+    new Intl.DateTimeFormat(getDateLocale(), { month: 'long', year: 'numeric' })
       .format(value)
       .replace(/ de /g, ' '),
   );
-
-export const WEEKDAY_INITIALS = ['L', 'M', 'M', 'J', 'V', 'S', 'D'] as const;
 
 export const getMonthWeeks = (month: Date): (Date | null)[][] => {
   const first = startOfMonth(month);

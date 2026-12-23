@@ -20,7 +20,7 @@ export class AppError extends Error {
 
 export const isAppError = (error: unknown): error is AppError => error instanceof AppError;
 
-export const UNEXPECTED_ERROR_MESSAGE = 'Ocurrió un error inesperado.';
+export const UNEXPECTED_ERROR_MESSAGE = 'Unexpected error.';
 
 export const ensureAppError = (error: unknown): AppError =>
   isAppError(error) ? error : new AppError('UNKNOWN', UNEXPECTED_ERROR_MESSAGE);

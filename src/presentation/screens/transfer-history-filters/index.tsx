@@ -5,6 +5,7 @@ import { Pressable, Text, View } from 'react-native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 
 import { TRANSFER_CURRENCY } from '@/core/constants/app';
+import { t } from '@/core/i18n';
 import { colors, sizes, spacing } from '@/core/constants/theme';
 import { formatAmountInput, parseAmountInput } from '@/core/utils/currency';
 import type { TransferFilters } from '@/domain/entities/TransferFilters';
@@ -25,12 +26,13 @@ import {
 } from '@/presentation/navigation/history-params';
 
 import {
-  DATE_PRESET_LABELS,
+  DATE_PRESET_LABEL_KEYS,
   detectPreset,
   getPresetRange,
   type DatePreset,
 } from './presets';
 import { styles } from './styles';
+import { getFiltersErrorMessage } from '@/presentation/formatters/validation';
 
 const PRESETS: DatePreset[] = ['last7', 'month', 'custom'];
 
@@ -99,11 +101,11 @@ export default function TransferHistoryFiltersScreen() {
     <View style={[styles.container, { paddingBottom: insets.bottom + spacing[4] }]}>
       <View style={styles.header}>
         <Text style={styles.title} accessibilityRole="header">
-          Filtrar transferencias
+          {t('filters.title')}
         </Text>
         <Pressable
           accessibilityRole="button"
-          accessibilityLabel="Cerrar filtros"
+          accessibilityLabel={t('filters.close')}
           onPress={() => router.back()}
           style={({ pressed }) => [styles.close, pressed && styles.closePressed]}>
           <Ionicons name="close" size={sizes.iconLg} color={colors.icon} />
@@ -111,57 +113,57 @@ export default function TransferHistoryFiltersScreen() {
       </View>
 
       <View style={styles.group}>
-        <Text style={styles.label}>Destinatario</Text>
+        <Text style={styles.label}>{t('filters.payee')}</Text>
         <SearchInput
           value={payee}
           onChangeText={setPayee}
-          placeholder="Nombre o documento"
-          accessibilityLabel="Destinatario"
+          placeholder={t('filters.payeePlaceholder')}
+          accessibilityLabel={t('filters.payee')}
         />
       </View>
 
       <View style={styles.group}>
-        <Text style={styles.label}>{`Valor (${TRANSFER_CURRENCY})`}</Text>
+        <Text style={styles.label}>{t('filters.value', { currency: TRANSFER_CURRENCY })}</Text>
         <View style={styles.row}>
           <Input
             containerStyle={styles.half}
-            label="Mínimo"
+            label={t('filters.min')}
             value={minText}
             onChangeText={(text) => setMinText(formatAmountInput(text, 0))}
             keyboardType="number-pad"
-            placeholder="Sin mínimo"
+            placeholder={t('filters.minPlaceholder')}
           />
           <Input
             containerStyle={styles.half}
-            label="Máximo"
+            label={t('filters.max')}
             value={maxText}
             onChangeText={(text) => setMaxText(formatAmountInput(text, 0))}
             keyboardType="number-pad"
-            placeholder="Sin máximo"
-            error={errors.maxValue}
+            placeholder={t('filters.maxPlaceholder')}
+            error={getFiltersErrorMessage(errors.maxValue)}
           />
         </View>
       </View>
 
       <View style={styles.group}>
-        <Text style={styles.label}>Fecha</Text>
+        <Text style={styles.label}>{t('filters.date')}</Text>
         <View style={styles.presets} accessibilityRole="radiogroup">
           {PRESETS.map((option) => (
             <ChoiceChip
               key={option}
-              label={DATE_PRESET_LABELS[option]}
+              label={t(DATE_PRESET_LABEL_KEYS[option])}
               selected={preset === option}
               onPress={() => selectPreset(option)}
             />
           ))}
         </View>
-        <DateRangeField from={fromDate} to={toDate} onChange={changeDate} error={errors.toDate} />
+        <DateRangeField from={fromDate} to={toDate} onChange={changeDate} error={getFiltersErrorMessage(errors.toDate)} />
       </View>
 
       <View style={styles.actions}>
-        <Button title="Limpiar" variant="secondary" style={styles.clear} onPress={clearAll} />
+        <Button title={t('filters.clear')} variant="secondary" style={styles.clear} onPress={clearAll} />
         <Button
-          title="Aplicar filtros"
+          title={t('filters.apply')}
           style={styles.apply}
           disabled={hasTransferFiltersErrors(errors)}
           onPress={apply}

@@ -8,7 +8,7 @@ import { AppError } from '@/domain/errors/AppError';
 import type { ITransferRepository } from '@/domain/repositories/ITransferRepository';
 import { hasTransferErrors, validateTransfer } from '@/domain/validators/transferValidator';
 
-export const INVALID_TRANSFER_MESSAGE = 'Revisa los datos de la transferencia.';
+export const INVALID_TRANSFER_MESSAGE = 'Invalid transfer request.';
 
 export class MakeTransfer {
   constructor(

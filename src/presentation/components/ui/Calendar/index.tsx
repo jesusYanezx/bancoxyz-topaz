@@ -3,6 +3,7 @@ import { useState } from 'react';
 import { Pressable, Text, View } from 'react-native';
 
 import { colors, sizes } from '@/core/constants/theme';
+import { t } from '@/core/i18n';
 import {
   addMonths,
   formatLongDate,
@@ -14,7 +15,6 @@ import {
   startOfDay,
   startOfMonth,
   toIsoDate,
-  WEEKDAY_INITIALS,
 } from '@/core/utils/date';
 
 import type { CalendarProps } from './props';
@@ -35,7 +35,7 @@ export function Calendar({ value, onSelect, minimumDate, maximumDate }: Calendar
   const renderNavButton = (direction: -1 | 1, enabled: boolean) => (
     <Pressable
       accessibilityRole="button"
-      accessibilityLabel={direction === -1 ? 'Mes anterior' : 'Mes siguiente'}
+      accessibilityLabel={t(direction === -1 ? 'calendar.previousMonth' : 'calendar.nextMonth')}
       accessibilityState={{ disabled: !enabled }}
       disabled={!enabled}
       onPress={() => setMonth((current) => addMonths(current, direction))}
@@ -59,7 +59,9 @@ export function Calendar({ value, onSelect, minimumDate, maximumDate }: Calendar
       <View key={toIsoDate(date)} style={styles.cell}>
         <Pressable
           accessibilityRole="button"
-          accessibilityLabel={isToday ? `Hoy, ${formatLongDate(date)}` : formatLongDate(date)}
+          accessibilityLabel={
+            isToday ? t('calendar.todayLabel', { date: formatLongDate(date) }) : formatLongDate(date)
+          }
           accessibilityState={{ selected: isSelected, disabled }}
           disabled={disabled}
           onPress={() => onSelect(toIsoDate(date))}
@@ -95,7 +97,9 @@ export function Calendar({ value, onSelect, minimumDate, maximumDate }: Calendar
         </View>
       </View>
       <View style={styles.row} importantForAccessibility="no-hide-descendants">
-        {WEEKDAY_INITIALS.map((initial, index) => (
+        {t('calendar.weekdays')
+          .split(',')
+          .map((initial, index) => (
           <View key={index} style={styles.cell} accessibilityElementsHidden>
             <Text style={styles.weekday}>{initial}</Text>
           </View>

@@ -12,23 +12,23 @@ const extractMessage = (data: unknown): string | null => {
 
 export const toAppError = (error: unknown): AppError => {
   if (!isAxiosError(error)) {
-    return new AppError('UNKNOWN', 'Ocurrió un error inesperado');
+    return new AppError('UNKNOWN', 'Unexpected error');
   }
 
   if (!error.response) {
-    return new AppError('NETWORK', 'No fue posible conectar con el servidor');
+    return new AppError('NETWORK', 'Unable to reach the server');
   }
 
   const { status, data } = error.response;
   const message = extractMessage(data);
 
   if (status === 401) {
-    return new AppError('UNAUTHORIZED', message ?? 'La sesión no es válida', status);
+    return new AppError('UNAUTHORIZED', message ?? 'Invalid session', status);
   }
 
   if (status >= 400 && status < 500) {
-    return new AppError('VALIDATION', message ?? 'La solicitud no es válida', status);
+    return new AppError('VALIDATION', message ?? 'Invalid request', status);
   }
 
-  return new AppError('SERVER', message ?? 'El servidor no está disponible', status);
+  return new AppError('SERVER', message ?? 'Server unavailable', status);
 };

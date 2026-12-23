@@ -2,7 +2,7 @@ import { fireEvent, render, screen } from '@testing-library/react-native';
 import type { ReactElement } from 'react';
 import { SafeAreaProvider } from 'react-native-safe-area-context';
 
-import { TRANSFER_FILTERS_MESSAGES } from '@/domain/validators/transferFiltersValidator';
+import { getFiltersErrorMessage } from '@/presentation/formatters/validation';
 import TransferHistoryFiltersScreen from '@/presentation/screens/transfer-history-filters';
 import { getPresetRange } from '@/presentation/screens/transfer-history-filters/presets';
 
@@ -57,7 +57,7 @@ describe('TransferHistoryFiltersScreen', () => {
     await fireEvent.changeText(screen.getByLabelText('Mínimo'), '500000');
     await fireEvent.changeText(screen.getByLabelText('Máximo'), '100000');
 
-    expect(screen.getByText(TRANSFER_FILTERS_MESSAGES.valueRange)).toBeTruthy();
+    expect(screen.getByText(getFiltersErrorMessage('valueRange')!)).toBeTruthy();
     await fireEvent.press(screen.getByText('Aplicar filtros'));
     expect(mockDismissTo).not.toHaveBeenCalled();
   });

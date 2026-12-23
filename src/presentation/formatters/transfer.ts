@@ -1,4 +1,5 @@
-import { CURRENCY_NAMES, isSupportedCurrency } from '@/core/constants/app';
+import { isSupportedCurrency } from '@/core/constants/app';
+import { t } from '@/core/i18n';
 import { formatCurrency } from '@/core/utils/currency';
 import { formatDate, formatWeekdayDate } from '@/core/utils/date';
 import { getTransferStatus, type Transfer, type TransferStatus } from '@/domain/entities/Transfer';
@@ -23,9 +24,11 @@ export const toTransferRowModel = (
   variant: TransferRowVariant = 'recent',
 ): TransferRowModel => {
   const status = getTransferStatus(transfer, today);
-  const date = transfer.date === today ? 'Hoy' : formatDate(transfer.date);
+  const date = transfer.date === today ? t('common.today') : formatDate(transfer.date);
   const scheduledMeta =
-    variant === 'history' ? `Se ejecuta el ${formatDate(transfer.date)}` : `Programada · ${date}`;
+    variant === 'history'
+      ? t('transferRow.scheduledHistory', { date: formatDate(transfer.date) })
+      : t('transferRow.scheduledRecent', { date });
 
   return {
     key: `${transfer.date}-${transfer.payee.document}-${transfer.value}-${index}`,
@@ -46,10 +49,12 @@ export const formatAmountWithCurrency = (value: number, currency: string): strin
   `${formatCurrency(value, currency)} ${currency}`;
 
 export const formatCurrencyLabel = (currency: string): string =>
-  isSupportedCurrency(currency) ? `${currency} · ${CURRENCY_NAMES[currency]}` : currency;
+  isSupportedCurrency(currency)
+    ? `${currency} · ${t(`common.currencyNames.${currency}`)}`
+    : currency;
 
 export const formatScheduledMessage = (date: string): string =>
-  `Se ejecutará el ${formatWeekdayDate(date)}.`;
+  t('transfer.scheduledMessage', { date: formatWeekdayDate(date) });
 
 export const formatTransferDateLabel = (date: string, today: string): string =>
-  date === today ? `${formatDate(date)} · Hoy` : formatDate(date);
+  date === today ? t('transferRow.dateToday', { date: formatDate(date) }) : formatDate(date);

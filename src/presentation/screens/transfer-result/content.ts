@@ -1,3 +1,4 @@
+import { t } from '@/core/i18n';
 import type { AppError } from '@/domain/errors/AppError';
 import type { TransferOutcome } from '@/presentation/store/transfer-store';
 
@@ -9,24 +10,25 @@ export interface ResultContent {
   message: string;
 }
 
-const NO_DEBIT = 'No se realizó ningún débito a tu cuenta.';
-
-export const getFailureMessage = (error: AppError): string => {
+const getFailureReason = (error: AppError): string => {
   switch (error.code) {
     case 'NETWORK':
-      return `Hubo un problema de conexión con el servidor. ${NO_DEBIT}`;
+      return t('result.failure.network');
     case 'VALIDATION':
-      return `El banco rechazó la transferencia. Revisa los datos e inténtalo de nuevo. ${NO_DEBIT}`;
+      return t('result.failure.validation');
     default:
-      return `El servidor no pudo procesar la transferencia. ${NO_DEBIT}`;
+      return t('result.failure.server');
   }
 };
+
+export const getFailureMessage = (error: AppError): string =>
+  `${getFailureReason(error)} ${t('result.failure.noDebit')}`;
 
 export const getResultContent = (outcome: TransferOutcome): ResultContent => {
   if (outcome.kind === 'failure') {
     return {
       variant: 'failure',
-      title: 'No pudimos completar la transferencia',
+      title: t('result.failure.title'),
       message: getFailureMessage(outcome.error),
     };
   }
@@ -34,14 +36,14 @@ export const getResultContent = (outcome: TransferOutcome): ResultContent => {
   if (outcome.receipt.status === 'scheduled') {
     return {
       variant: 'scheduled',
-      title: 'Transferencia programada',
-      message: 'Registramos tu transferencia. Se ejecutará automáticamente en la fecha indicada.',
+      title: t('result.scheduled.title'),
+      message: t('result.scheduled.message'),
     };
   }
 
   return {
     variant: 'success',
-    title: '¡Transferencia exitosa!',
-    message: 'El dinero ya está en camino a la cuenta del destinatario.',
+    title: t('result.success.title'),
+    message: t('result.success.message'),
   };
 };

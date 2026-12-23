@@ -1,6 +1,7 @@
 import type { BottomTabNavigationOptions } from 'expo-router/js-tabs';
 
 import { colors, typography } from '@/core/constants/theme';
+import { t } from '@/core/i18n';
 import { TabBarIcon } from '@/presentation/components/navigation/TabBarIcon';
 import type { TabBarIconName } from '@/presentation/components/navigation/TabBarIcon/props';
 
@@ -8,14 +9,14 @@ export type TabRouteName = 'index' | 'transfer' | 'transfer-history';
 
 interface TabDefinition {
   name: TabRouteName;
-  title: string;
+  titleKey: 'tabs.home' | 'tabs.transfer' | 'tabs.history';
   icon: TabBarIconName;
 }
 
 export const TABS: readonly TabDefinition[] = [
-  { name: 'index', title: 'Inicio', icon: 'home-outline' },
-  { name: 'transfer', title: 'Transferir', icon: 'swap-horizontal' },
-  { name: 'transfer-history', title: 'Historial', icon: 'menu-outline' },
+  { name: 'index', titleKey: 'tabs.home', icon: 'home-outline' },
+  { name: 'transfer', titleKey: 'tabs.transfer', icon: 'swap-horizontal' },
+  { name: 'transfer-history', titleKey: 'tabs.history', icon: 'menu-outline' },
 ];
 
 export const tabBarScreenOptions: BottomTabNavigationOptions = {
@@ -35,9 +36,9 @@ export const tabBarScreenOptions: BottomTabNavigationOptions = {
   },
 };
 
-export const getTabOptions = ({ title, icon }: TabDefinition): BottomTabNavigationOptions => ({
-  title,
-  tabBarAccessibilityLabel: title,
+export const getTabOptions = ({ titleKey, icon }: TabDefinition): BottomTabNavigationOptions => ({
+  title: t(titleKey),
+  tabBarAccessibilityLabel: t(titleKey),
   tabBarIcon: ({ color }) => (
     <TabBarIcon name={icon} color={typeof color === 'string' ? color : colors.textTertiary} />
   ),

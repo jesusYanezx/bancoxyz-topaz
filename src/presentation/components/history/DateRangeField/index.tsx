@@ -3,16 +3,17 @@ import { useState } from 'react';
 import { Keyboard, Pressable, Text, View } from 'react-native';
 
 import { colors, sizes } from '@/core/constants/theme';
+import { t } from '@/core/i18n';
 import { formatDate, parseIsoDate } from '@/core/utils/date';
 import { Calendar } from '@/presentation/components/ui/Calendar';
 
 import type { DateRangeBoundary, DateRangeFieldProps } from './props';
 import { styles } from './style';
 
-const CAPTIONS: Record<DateRangeBoundary, string> = {
-  from: 'Desde',
-  to: 'Hasta',
-};
+const CAPTION_KEYS = {
+  from: 'filters.from',
+  to: 'filters.to',
+} as const;
 
 export function DateRangeField({ from, to, onChange, error }: DateRangeFieldProps) {
   const [active, setActive] = useState<DateRangeBoundary | null>(null);
@@ -25,13 +26,13 @@ export function DateRangeField({ from, to, onChange, error }: DateRangeFieldProp
 
   const renderField = (boundary: DateRangeBoundary) => {
     const value = values[boundary];
-    const display = value ? formatDate(value) : 'Seleccionar';
+    const display = value ? formatDate(value) : t('filters.select');
     const invalid = boundary === 'to' && Boolean(error);
     return (
       <Pressable
         key={boundary}
         accessibilityRole="button"
-        accessibilityLabel={`${CAPTIONS[boundary]}: ${display}`}
+        accessibilityLabel={`${t(CAPTION_KEYS[boundary])}: ${display}`}
         accessibilityState={{ expanded: active === boundary }}
         onPress={() => open(boundary)}
         style={({ pressed }) => [
@@ -41,7 +42,7 @@ export function DateRangeField({ from, to, onChange, error }: DateRangeFieldProp
           pressed && styles.fieldPressed,
         ]}>
         <View style={styles.texts}>
-          <Text style={styles.caption}>{CAPTIONS[boundary]}</Text>
+          <Text style={styles.caption}>{t(CAPTION_KEYS[boundary])}</Text>
           <Text style={[styles.value, !value && styles.placeholder]}>{display}</Text>
         </View>
         <Ionicons name="calendar-outline" size={sizes.iconMd} color={colors.icon} />

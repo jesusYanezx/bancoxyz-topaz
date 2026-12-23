@@ -1,5 +1,4 @@
 import {
-  CREDENTIALS_MESSAGES,
   hasCredentialsErrors,
   validateCredentials,
 } from '@/domain/validators/credentialsValidator';
@@ -13,14 +12,14 @@ describe('validateCredentials', () => {
 
   it('requires both fields', () => {
     expect(validateCredentials({ email: '   ', password: '' })).toEqual({
-      email: CREDENTIALS_MESSAGES.emailRequired,
-      password: CREDENTIALS_MESSAGES.passwordRequired,
+      email: 'emailRequired',
+      password: 'passwordRequired',
     });
   });
 
   it('rejects a malformed email', () => {
     const errors = validateCredentials({ email: 'laura@correo', password: 'x' });
-    expect(errors.email).toBe(CREDENTIALS_MESSAGES.emailInvalid);
+    expect(errors.email).toBe('emailInvalid');
     expect(hasCredentialsErrors(errors)).toBe(true);
   });
 });

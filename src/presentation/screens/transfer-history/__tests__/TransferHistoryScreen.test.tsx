@@ -99,7 +99,7 @@ describe('TransferHistoryScreen', () => {
     await renderWithClient(<TransferHistoryScreen />);
     await screen.findByText('2 resultados con los filtros aplicados');
 
-    await fireEvent.press(screen.getByLabelText('Filtros, 1 activos'));
+    await fireEvent.press(screen.getByLabelText('Filtros, 1 activo'));
 
     expect(mockPush).toHaveBeenCalledWith({
       pathname: '/history/filters',

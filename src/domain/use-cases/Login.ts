@@ -5,7 +5,7 @@ import type { IAuthRepository } from '@/domain/repositories/IAuthRepository';
 import type { ISessionRepository } from '@/domain/repositories/ISessionRepository';
 import { hasCredentialsErrors, validateCredentials } from '@/domain/validators/credentialsValidator';
 
-export const INVALID_CREDENTIALS_MESSAGE = 'Correo o contraseña incorrectos.';
+export const INVALID_CREDENTIALS_MESSAGE = 'Invalid email or password.';
 
 export class Login {
   constructor(
@@ -20,7 +20,7 @@ export class Login {
     };
 
     if (hasCredentialsErrors(validateCredentials(normalized))) {
-      throw new AppError('VALIDATION', 'Revisa los datos ingresados.');
+      throw new AppError('VALIDATION', 'Invalid credentials format.');
     }
 
     let session: AuthSession;

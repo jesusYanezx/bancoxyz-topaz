@@ -1,3 +1,4 @@
+import { t } from '@/core/i18n';
 import type { AppError } from '@/domain/errors/AppError';
 import type { BannerProps } from '@/presentation/components/ui/Banner/props';
 
@@ -10,22 +11,22 @@ export const getLoginFeedback = (
       case 'INVALID_CREDENTIALS':
         return {
           variant: 'error',
-          title: 'Correo o contraseña incorrectos',
-          message: 'Verifica tus datos e intenta de nuevo.',
+          title: t('login.feedback.invalidCredentials.title'),
+          message: t('login.feedback.invalidCredentials.message'),
         };
       case 'NETWORK':
         return {
           variant: 'error',
-          title: 'No pudimos conectar con el servidor',
-          message: 'Revisa tu conexión a internet e intenta de nuevo.',
+          title: t('login.feedback.network.title'),
+          message: t('login.feedback.network.message'),
         };
       case 'VALIDATION':
         return null;
       default:
         return {
           variant: 'error',
-          title: 'No pudimos iniciar sesión',
-          message: 'Intenta de nuevo en unos minutos.',
+          title: t('login.feedback.generic.title'),
+          message: t('login.feedback.generic.message'),
         };
     }
   }
@@ -33,8 +34,8 @@ export const getLoginFeedback = (
   if (sessionExpired) {
     return {
       variant: 'warning',
-      title: 'Tu sesión expiró',
-      message: 'Por seguridad, inicia sesión nuevamente para continuar.',
+      title: t('login.feedback.sessionExpired.title'),
+      message: t('login.feedback.sessionExpired.message'),
     };
   }
 

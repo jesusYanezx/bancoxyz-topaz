@@ -3,7 +3,7 @@ import { fireEvent, render, screen, waitFor } from '@testing-library/react-nativ
 import type { ReactElement } from 'react';
 
 import { AppError } from '@/domain/errors/AppError';
-import { CREDENTIALS_MESSAGES } from '@/domain/validators/credentialsValidator';
+import { getCredentialsErrorMessage } from '@/presentation/formatters/validation';
 import LoginScreen from '@/presentation/screens/login';
 import { useAuthStore } from '@/presentation/store/auth-store';
 
@@ -36,8 +36,8 @@ describe('LoginScreen', () => {
 
     await fireEvent.press(screen.getByText('Iniciar sesión'));
 
-    expect(await screen.findByText(CREDENTIALS_MESSAGES.emailRequired)).toBeTruthy();
-    expect(screen.getByText(CREDENTIALS_MESSAGES.passwordRequired)).toBeTruthy();
+    expect(await screen.findByText(getCredentialsErrorMessage('emailRequired')!)).toBeTruthy();
+    expect(screen.getByText(getCredentialsErrorMessage('passwordRequired')!)).toBeTruthy();
     expect(mockExecute).not.toHaveBeenCalled();
   });
 

@@ -1,6 +1,5 @@
 import {
   hasTransferErrors,
-  TRANSFER_MESSAGES,
   validateTransfer,
   type TransferDraftInput,
 } from '@/domain/validators/transferValidator';
@@ -29,9 +28,9 @@ describe('validateTransfer', () => {
       today: TODAY,
     });
     expect(errors).toEqual({
-      payeeDocument: TRANSFER_MESSAGES.documentRequired,
-      value: TRANSFER_MESSAGES.valueRequired,
-      date: TRANSFER_MESSAGES.dateRequired,
+      payeeDocument: 'documentRequired',
+      value: 'valueRequired',
+      date: 'dateRequired',
     });
   });
 
@@ -39,14 +38,14 @@ describe('validateTransfer', () => {
     'rejects the document %s',
     (payeeDocument) => {
       expect(validateTransfer(input({ payeeDocument }), { today: TODAY }).payeeDocument).toBe(
-        TRANSFER_MESSAGES.documentInvalid,
+        'documentInvalid',
       );
     },
   );
 
   it.each([0, -10, Number.NaN])('rejects the value %s', (value) => {
     expect(validateTransfer(input({ value }), { today: TODAY }).value).toBe(
-      TRANSFER_MESSAGES.valueRequired,
+      'valueRequired',
     );
   });
 
@@ -55,24 +54,24 @@ describe('validateTransfer', () => {
       today: TODAY,
       balance: { amount: 12480350, currency: 'COP' },
     });
-    expect(errors.value).toBe(TRANSFER_MESSAGES.valueExceedsBalance);
+    expect(errors.value).toBe('valueExceedsBalance');
   });
 
   it.each(['USD', 'EUR'])('rejects the currency %s', (currency) => {
     expect(validateTransfer(input({ currency }), { today: TODAY }).currency).toBe(
-      TRANSFER_MESSAGES.currencyInvalid,
+      'currencyInvalid',
     );
   });
 
   it('rejects past dates', () => {
     expect(validateTransfer(input({ date: '2026-12-20' }), { today: TODAY }).date).toBe(
-      TRANSFER_MESSAGES.datePast,
+      'datePast',
     );
   });
 
   it.each(['24/12/2026', '2026-02-30', '2026-13-01'])('rejects the date %s', (date) => {
     expect(validateTransfer(input({ date }), { today: TODAY }).date).toBe(
-      TRANSFER_MESSAGES.dateInvalid,
+      'dateInvalid',
     );
   });
 });

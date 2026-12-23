@@ -12,7 +12,6 @@ import { SafeAreaView } from 'react-native-safe-area-context';
 import { spacing } from '@/core/constants/theme';
 import { parseIsoDate } from '@/core/utils/date';
 import { getStatusForDate } from '@/domain/entities/Transfer';
-import { TRANSFER_MESSAGES } from '@/domain/validators/transferValidator';
 import { AmountInput } from '@/presentation/components/transfer/AmountInput';
 import { DatePickerField } from '@/presentation/components/transfer/DatePickerField';
 import { TransferDetails } from '@/presentation/components/transfer/TransferDetails';
@@ -28,6 +27,8 @@ import {
 import { useTransferForm } from '@/presentation/hooks/useTransferForm';
 
 import { styles } from './styles';
+import { t } from '@/core/i18n';
+import { getDocumentHint, getTransferErrorMessage } from '@/presentation/formatters/validation';
 
 export default function TransferScreen() {
   const form = useTransferForm();
@@ -45,7 +46,7 @@ export default function TransferScreen() {
   const showSummary = form.isValid && value !== null && draft.date !== null;
 
   const availableHint = balance
-    ? `Disponible: ${formatAmountWithCurrency(balance.amount, balance.currency)}`
+    ? t('transfer.available', { amount: formatAmountWithCurrency(balance.amount, balance.currency) })
     : undefined;
 
   return (
@@ -60,31 +61,31 @@ export default function TransferScreen() {
           keyboardShouldPersistTaps="handled"
           keyboardDismissMode="on-drag">
           <Text style={styles.title} accessibilityRole="header">
-            Nueva transferencia
+            {t('transfer.title')}
           </Text>
 
           <Input
-            label="Documento del destinatario"
+            label={t('transfer.documentLabel')}
             value={draft.payeeDocument}
             onChangeText={form.setPayeeDocument}
             onBlur={() => form.touch('payeeDocument')}
             keyboardType="number-pad"
             inputMode="numeric"
-            placeholder="Ej. 1020456789"
-            error={errors.payeeDocument}
-            hint={TRANSFER_MESSAGES.documentHint}
+            placeholder={t('transfer.documentPlaceholder')}
+            error={getTransferErrorMessage(errors.payeeDocument)}
+            hint={getDocumentHint()}
             editable={!form.validating}
           />
 
           <View style={styles.amountGroup}>
-            <Text style={styles.label}>Valor a transferir</Text>
+            <Text style={styles.label}>{t('transfer.amountLabel')}</Text>
             <AmountInput
-              accessibilityLabel="Valor a transferir"
+              accessibilityLabel={t('transfer.amountLabel')}
               value={draft.amountText}
               currency={currency}
               onChangeText={form.setAmountText}
               onBlur={() => form.touch('value')}
-              error={errors.value}
+              error={getTransferErrorMessage(errors.value)}
               hint={availableHint}
               editable={!form.validating}
             />
@@ -92,12 +93,12 @@ export default function TransferScreen() {
 
           <View onLayout={(event) => (dateFieldY.current = event.nativeEvent.layout.y)}>
             <DatePickerField
-              label="Fecha de transferencia"
+              label={t('transfer.dateLabel')}
               value={draft.date}
               onChange={form.setDate}
               onOpen={() => (revealDatePicker.current = true)}
               minimumDate={parseIsoDate(today)}
-              error={errors.date}
+              error={getTransferErrorMessage(errors.date)}
               disabled={form.validating}
             />
           </View>
@@ -105,21 +106,21 @@ export default function TransferScreen() {
           {isScheduled && draft.date && !errors.date ? (
             <Banner
               variant="scheduled"
-              title="Transferencia programada"
+              title={t('transfer.scheduledTitle')}
               message={formatScheduledMessage(draft.date)}
             />
           ) : null}
 
           {showSummary && value !== null && draft.date ? (
             <TransferDetails
-              title="Resumen"
+              title={t('transfer.summary')}
               rows={[
-                { label: 'Destinatario', value: formatDocument(draft.payeeDocument) },
-                { label: 'Valor', value: formatAmountWithCurrency(value, currency) },
+                { label: t('transfer.recipient'), value: formatDocument(draft.payeeDocument) },
+                { label: t('transfer.value'), value: formatAmountWithCurrency(value, currency) },
                 {
-                  label: 'Fecha',
+                  label: t('transfer.date'),
                   value: formatTransferDateLabel(draft.date, today),
-                  suffix: isScheduled ? 'Programada' : undefined,
+                  suffix: isScheduled ? t('transfer.scheduled') : undefined,
                 },
               ]}
             />
@@ -128,7 +129,7 @@ export default function TransferScreen() {
 
         <View style={styles.footer}>
           <Button
-            title={form.validating ? 'Validando datos…' : 'Continuar'}
+            title={t(form.validating ? 'transfer.validating' : 'transfer.continue')}
             loading={form.validating}
             disabled={!form.canSubmit}
             onPress={() => void form.submit()}

@@ -3,6 +3,7 @@ import { useState } from 'react';
 import { Pressable, Text, TextInput, View } from 'react-native';
 
 import { colors, sizes } from '@/core/constants/theme';
+import { t } from '@/core/i18n';
 
 import type { InputProps } from './props';
 import { styles } from './style';
@@ -63,7 +64,7 @@ export function Input({
         {secureToggle ? (
           <Pressable
             accessibilityRole="button"
-            accessibilityLabel={visible ? 'Ocultar contraseña' : 'Mostrar contraseña'}
+            accessibilityLabel={t(visible ? 'input.hidePassword' : 'input.showPassword')}
             onPress={() => setVisible((current) => !current)}
             style={({ pressed }) => [styles.accessory, pressed && styles.accessoryPressed]}>
             <Ionicons

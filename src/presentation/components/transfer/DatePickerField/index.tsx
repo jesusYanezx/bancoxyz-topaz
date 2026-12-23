@@ -3,6 +3,7 @@ import { useState } from 'react';
 import { Keyboard, Pressable, Text, View } from 'react-native';
 
 import { colors, sizes } from '@/core/constants/theme';
+import { t } from '@/core/i18n';
 import { formatDate } from '@/core/utils/date';
 import { Calendar } from '@/presentation/components/ui/Calendar';
 
@@ -14,7 +15,7 @@ export function DatePickerField({
   value,
   onChange,
   minimumDate,
-  placeholder = 'Selecciona una fecha',
+  placeholder = t('transfer.datePlaceholder'),
   error,
   disabled = false,
   onOpen,
