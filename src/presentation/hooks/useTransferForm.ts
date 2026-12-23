@@ -22,10 +22,18 @@ export function useTransferForm() {
   const router = useRouter();
   const balance = useBalance();
   const draft = useTransferStore((state) => state.draft);
+  const draftVersion = useTransferStore((state) => state.draftVersion);
   const updateDraft = useTransferStore((state) => state.updateDraft);
   const [touched, setTouched] = useState<TouchedFields>({});
   const [submitted, setSubmitted] = useState(false);
   const [validating, setValidating] = useState(false);
+  const [formVersion, setFormVersion] = useState(draftVersion);
+
+  if (formVersion !== draftVersion) {
+    setFormVersion(draftVersion);
+    setTouched({});
+    setSubmitted(false);
+  }
 
   const today = toIsoDate(new Date());
   const value = parseAmountInput(draft.amountText);

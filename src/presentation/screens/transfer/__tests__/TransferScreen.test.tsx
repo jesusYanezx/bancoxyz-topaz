@@ -1,5 +1,5 @@
 import { QueryClient, QueryClientProvider } from '@tanstack/react-query';
-import { fireEvent, render, screen, waitFor } from '@testing-library/react-native';
+import { act, fireEvent, render, screen, waitFor } from '@testing-library/react-native';
 import type { ReactElement } from 'react';
 
 import { toIsoDate } from '@/core/utils/date';
@@ -89,6 +89,21 @@ describe('TransferScreen', () => {
     await fireEvent.press(screen.getByText('Continuar'));
 
     await waitFor(() => expect(mockPush).toHaveBeenCalledWith('/transfer/confirm'));
+  });
+
+  it('clears validation errors after the draft is reset by a completed transfer', async () => {
+    useTransferStore.setState({
+      draft: { ...EMPTY_TRANSFER_DRAFT, payeeDocument: '1020456789', amountText: '250.000', date: addDays(2) },
+    });
+    await renderWithClient(<TransferScreen />);
+    await fireEvent.press(screen.getByText('Continuar'));
+    await waitFor(() => expect(mockPush).toHaveBeenCalledWith('/transfer/confirm'));
+
+    await act(async () => useTransferStore.getState().resetDraft());
+
+    expect(screen.queryByText(TRANSFER_MESSAGES.documentRequired)).toBeNull();
+    expect(screen.queryByText(TRANSFER_MESSAGES.valueRequired)).toBeNull();
+    expect(screen.queryByText(TRANSFER_MESSAGES.dateRequired)).toBeNull();
   });
 
   it('only offers Colombian pesos', async () => {

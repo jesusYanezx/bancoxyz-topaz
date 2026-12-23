@@ -18,6 +18,7 @@ export type TransferOutcome =
 
 interface TransferFlowState {
   draft: TransferDraft;
+  draftVersion: number;
   outcome: TransferOutcome | null;
   updateDraft: (changes: Partial<TransferDraft>) => void;
   resetDraft: () => void;
@@ -45,12 +46,19 @@ export const toTransferRequest = (draft: TransferDraft): TransferRequest | null 
 
 export const useTransferStore = create<TransferFlowState>()((set) => ({
   draft: EMPTY_TRANSFER_DRAFT,
+  draftVersion: 0,
   outcome: null,
   updateDraft: (changes) => set((state) => ({ draft: { ...state.draft, ...changes } })),
-  resetDraft: () => set({ draft: EMPTY_TRANSFER_DRAFT }),
+  resetDraft: () =>
+    set((state) => ({ draft: EMPTY_TRANSFER_DRAFT, draftVersion: state.draftVersion + 1 })),
   setOutcome: (outcome) => set({ outcome }),
   clearOutcome: () => set({ outcome: null }),
-  reset: () => set({ draft: EMPTY_TRANSFER_DRAFT, outcome: null }),
+  reset: () =>
+    set((state) => ({
+      draft: EMPTY_TRANSFER_DRAFT,
+      draftVersion: state.draftVersion + 1,
+      outcome: null,
+    })),
 }));
 
 useAuthStore.subscribe((state, previous) => {
