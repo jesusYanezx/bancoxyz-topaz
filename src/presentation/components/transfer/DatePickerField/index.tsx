@@ -1,11 +1,10 @@
 import Ionicons from '@expo/vector-icons/Ionicons';
-import DateTimePicker, { DateTimePickerAndroid } from '@react-native-community/datetimepicker';
 import { useState } from 'react';
-import { Platform, Pressable, Text, View } from 'react-native';
+import { Keyboard, Pressable, Text, View } from 'react-native';
 
-import { LOCALE } from '@/core/constants/app';
 import { colors, sizes } from '@/core/constants/theme';
-import { formatDate, parseIsoDate, toIsoDate } from '@/core/utils/date';
+import { formatDate } from '@/core/utils/date';
+import { Calendar } from '@/presentation/components/ui/Calendar';
 
 import type { DatePickerFieldProps } from './props';
 import { styles } from './style';
@@ -18,24 +17,20 @@ export function DatePickerField({
   placeholder = 'Selecciona una fecha',
   error,
   disabled = false,
+  onOpen,
 }: DatePickerFieldProps) {
   const [open, setOpen] = useState(false);
-  const selectedDate = value ? parseIsoDate(value) : minimumDate;
   const displayValue = value ? formatDate(value) : placeholder;
 
-  const select = (date: Date) => onChange(toIsoDate(date));
-
   const handlePress = () => {
-    if (Platform.OS === 'android') {
-      DateTimePickerAndroid.open({
-        value: selectedDate,
-        mode: 'date',
-        minimumDate,
-        onValueChange: (_, date) => select(date),
-      });
-      return;
-    }
-    setOpen((current) => !current);
+    Keyboard.dismiss();
+    if (!open) onOpen?.();
+    setOpen(!open);
+  };
+
+  const select = (date: string) => {
+    onChange(date);
+    setOpen(false);
   };
 
   return (
@@ -57,23 +52,7 @@ export function DatePickerField({
         <Text style={[styles.value, !value && styles.placeholder]}>{displayValue}</Text>
         <Ionicons name="calendar-outline" size={sizes.iconMd} color={colors.icon} />
       </Pressable>
-      {open && Platform.OS !== 'android' ? (
-        <View style={styles.picker}>
-          <DateTimePicker
-            value={selectedDate}
-            mode="date"
-            display="inline"
-            locale={LOCALE}
-            minimumDate={minimumDate}
-            accentColor={colors.primary}
-            themeVariant="light"
-            onValueChange={(_, date) => {
-              select(date);
-              setOpen(false);
-            }}
-          />
-        </View>
-      ) : null}
+      {open ? <Calendar value={value} onSelect={select} minimumDate={minimumDate} /> : null}
       {error ? (
         <View style={styles.errorRow}>
           <Ionicons name="alert-circle-outline" size={sizes.iconSm - 2} color={colors.error} />

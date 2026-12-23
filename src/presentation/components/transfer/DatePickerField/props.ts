@@ -6,4 +6,5 @@ export interface DatePickerFieldProps {
   placeholder?: string;
   error?: string;
   disabled?: boolean;
+  onOpen?: () => void;
 }

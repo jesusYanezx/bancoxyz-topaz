@@ -49,13 +49,6 @@ export const styles = StyleSheet.create({
   placeholder: {
     color: colors.textTertiary,
   },
-  picker: {
-    borderRadius: radius.lg,
-    borderWidth: 1,
-    borderColor: colors.border,
-    backgroundColor: colors.surface,
-    overflow: 'hidden',
-  },
   errorRow: {
     flexDirection: 'row',
     alignItems: 'center',

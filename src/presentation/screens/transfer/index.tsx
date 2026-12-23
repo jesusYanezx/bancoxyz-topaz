@@ -1,6 +1,15 @@
-import { KeyboardAvoidingView, Platform, ScrollView, Text, View } from 'react-native';
+import { useRef } from 'react';
+import {
+  KeyboardAvoidingView,
+  Platform,
+  ScrollView,
+  Text,
+  View,
+  type ScrollViewInstance,
+} from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
 
+import { spacing } from '@/core/constants/theme';
 import { parseIsoDate } from '@/core/utils/date';
 import { getStatusForDate } from '@/domain/entities/Transfer';
 import { TRANSFER_MESSAGES } from '@/domain/validators/transferValidator';
@@ -22,6 +31,15 @@ import { styles } from './styles';
 
 export default function TransferScreen() {
   const form = useTransferForm();
+  const scrollRef = useRef<ScrollViewInstance>(null);
+  const dateFieldY = useRef(0);
+  const revealDatePicker = useRef(false);
+
+  const onContentSizeChange = () => {
+    if (!revealDatePicker.current) return;
+    revealDatePicker.current = false;
+    scrollRef.current?.scrollTo({ y: Math.max(dateFieldY.current - spacing[4], 0), animated: true });
+  };
   const { draft, errors, balance, today, value, currency } = form;
   const isScheduled = draft.date ? getStatusForDate(draft.date, today) === 'scheduled' : false;
   const showSummary = form.isValid && value !== null && draft.date !== null;
@@ -36,6 +54,8 @@ export default function TransferScreen() {
         style={styles.flex}
         behavior={Platform.OS === 'ios' ? 'padding' : undefined}>
         <ScrollView
+          ref={scrollRef}
+          onContentSizeChange={onContentSizeChange}
           contentContainerStyle={styles.content}
           keyboardShouldPersistTaps="handled"
           keyboardDismissMode="on-drag">
@@ -70,14 +90,17 @@ export default function TransferScreen() {
             />
           </View>
 
-          <DatePickerField
-            label="Fecha de transferencia"
-            value={draft.date}
-            onChange={form.setDate}
-            minimumDate={parseIsoDate(today)}
-            error={errors.date}
-            disabled={form.validating}
-          />
+          <View onLayout={(event) => (dateFieldY.current = event.nativeEvent.layout.y)}>
+            <DatePickerField
+              label="Fecha de transferencia"
+              value={draft.date}
+              onChange={form.setDate}
+              onOpen={() => (revealDatePicker.current = true)}
+              minimumDate={parseIsoDate(today)}
+              error={errors.date}
+              disabled={form.validating}
+            />
+          </View>
 
           {isScheduled && draft.date && !errors.date ? (
             <Banner

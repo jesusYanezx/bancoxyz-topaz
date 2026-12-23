@@ -71,3 +71,32 @@ export const formatDateRange = (from: string, to: string): string => {
   }
   return `${formatDayMonth(start)} – ${formatDayMonth(end)}`;
 };
+
+export const addMonths = (value: Date, months: number): Date =>
+  new Date(value.getFullYear(), value.getMonth() + months, 1);
+
+export const isSameMonth = (a: Date, b: Date): boolean =>
+  a.getFullYear() === b.getFullYear() && a.getMonth() === b.getMonth();
+
+export const formatMonthYear = (value: Date): string =>
+  capitalize(
+    new Intl.DateTimeFormat(LOCALE, { month: 'long', year: 'numeric' })
+      .format(value)
+      .replace(/ de /g, ' '),
+  );
+
+export const WEEKDAY_INITIALS = ['L', 'M', 'M', 'J', 'V', 'S', 'D'] as const;
+
+export const getMonthWeeks = (month: Date): (Date | null)[][] => {
+  const first = startOfMonth(month);
+  const leading = (first.getDay() + 6) % 7;
+  const days = endOfMonth(month).getDate();
+  const cells: (Date | null)[] = [
+    ...Array.from({ length: leading }, () => null),
+    ...Array.from({ length: days }, (_, index) => addDays(first, index)),
+  ];
+  while (cells.length % 7 !== 0) cells.push(null);
+  return Array.from({ length: cells.length / 7 }, (_, week) =>
+    cells.slice(week * 7, week * 7 + 7),
+  );
+};

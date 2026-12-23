@@ -1,11 +1,10 @@
 import Ionicons from '@expo/vector-icons/Ionicons';
-import DateTimePicker, { DateTimePickerAndroid } from '@react-native-community/datetimepicker';
 import { useState } from 'react';
-import { Platform, Pressable, Text, View } from 'react-native';
+import { Keyboard, Pressable, Text, View } from 'react-native';
 
-import { LOCALE } from '@/core/constants/app';
 import { colors, sizes } from '@/core/constants/theme';
-import { formatDate, parseIsoDate, toIsoDate } from '@/core/utils/date';
+import { formatDate, parseIsoDate } from '@/core/utils/date';
+import { Calendar } from '@/presentation/components/ui/Calendar';
 
 import type { DateRangeBoundary, DateRangeFieldProps } from './props';
 import { styles } from './style';
@@ -19,20 +18,8 @@ export function DateRangeField({ from, to, onChange, error }: DateRangeFieldProp
   const [active, setActive] = useState<DateRangeBoundary | null>(null);
   const values: Record<DateRangeBoundary, string | null> = { from, to };
 
-  const pickerValue = (boundary: DateRangeBoundary): Date => {
-    const value = values[boundary];
-    return value ? parseIsoDate(value) : new Date();
-  };
-
   const open = (boundary: DateRangeBoundary) => {
-    if (Platform.OS === 'android') {
-      DateTimePickerAndroid.open({
-        value: pickerValue(boundary),
-        mode: 'date',
-        onValueChange: (_, date) => onChange(boundary, toIsoDate(date)),
-      });
-      return;
-    }
+    Keyboard.dismiss();
     setActive((current) => (current === boundary ? null : boundary));
   };
 
@@ -68,21 +55,17 @@ export function DateRangeField({ from, to, onChange, error }: DateRangeFieldProp
         {renderField('from')}
         {renderField('to')}
       </View>
-      {active && Platform.OS !== 'android' ? (
-        <View style={styles.picker}>
-          <DateTimePicker
-            value={pickerValue(active)}
-            mode="date"
-            display="inline"
-            locale={LOCALE}
-            accentColor={colors.primary}
-            themeVariant="light"
-            onValueChange={(_, date) => {
-              onChange(active, toIsoDate(date));
-              setActive(null);
-            }}
-          />
-        </View>
+      {active ? (
+        <Calendar
+          key={active}
+          value={values[active]}
+          minimumDate={active === 'to' && from ? parseIsoDate(from) : undefined}
+          maximumDate={active === 'from' && to ? parseIsoDate(to) : undefined}
+          onSelect={(date) => {
+            onChange(active, date);
+            setActive(null);
+          }}
+        />
       ) : null}
       {error ? (
         <View style={styles.errorRow}>
